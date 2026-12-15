@@ -1,0 +1,1053 @@
+
+/* ==========================================
+   VILLAGE DU BENIN
+   GESTION DES ACTUALITES
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --vert-principal: #17633e;
+    --vert-fonce: #10452e;
+    --vert-clair: #e8f3ec;
+    --vert-hover: #1b5e3b;
+
+    --creme: #f7f4ea;
+    --blanc: #ffffff;
+
+    --texte: #26352d;
+    --texte-secondaire: #718078;
+
+    --bordure: #e4eae5;
+
+    --orange: #b7791f;
+    --orange-fond: #fff4d8;
+
+    --rouge: #c0392b;
+    --rouge-fond: #fdecea;
+
+    --ombre: 0 8px 30px rgba(22, 67, 43, 0.07);
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--creme);
+    color: var(--texte);
+    min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* STRUCTURE */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--vert-fonce);
+    color: var(--blanc);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 18px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+    color: var(--blanc);
+
+    font-size: 17px;
+    font-weight: 700;
+
+    margin-bottom: 48px;
+}
+
+.logo img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0 12px 18px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+
+    padding: 13px 15px;
+    border-radius: 10px;
+
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.13);
+    color: var(--blanc);
+}
+
+.nav-link.active {
+    border-left: 3px solid #8bc9a2;
+}
+
+/* ADMINISTRATEUR */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.admin-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.admin-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #d9eddf;
+    color: var(--vert-fonce);
+
+    font-weight: 800;
+}
+
+.admin-info strong {
+    display: block;
+    font-size: 13px;
+}
+
+.admin-info small {
+    display: block;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 3px;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+
+    background: transparent;
+    color: var(--blanc);
+
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.logout-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* CONTENU PRINCIPAL */
+
+.main-content {
+    width: calc(100% - 260px);
+    margin-left: 260px;
+    padding: 35px 45px;
+    min-width: 0;
+}
+
+/* BARRE SUPERIEURE */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.topbar-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    color: var(--vert-principal);
+}
+
+.topbar h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--vert-fonce);
+    margin-top: 7px;
+}
+
+/* INTRODUCTION */
+
+.page-intro {
+    margin: 38px 0;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--vert-principal);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+}
+
+.page-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: var(--vert-fonce);
+    margin-bottom: 10px;
+}
+
+.page-intro p {
+    font-size: 13px;
+    color: var(--texte-secondaire);
+    line-height: 1.7;
+}
+
+/* SECTION ACTUALITES */
+
+.actualites-section {
+    background: var(--blanc);
+
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+
+    padding: 27px;
+    margin-bottom: 30px;
+
+    box-shadow: var(--ombre);
+
+    animation: apparition 0.5s ease both;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TITRES ET ACTIONS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--vert-fonce);
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: var(--texte-secondaire);
+    line-height: 1.6;
+}
+
+.heading-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* BOUTONS */
+
+.refresh-button,
+.add-button {
+    padding: 11px 18px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.refresh-button {
+    background: var(--vert-clair);
+    color: var(--vert-principal);
+}
+
+.refresh-button:hover {
+    background: #d7eadc;
+    transform: translateY(-2px);
+}
+
+.add-button {
+    background: var(--vert-principal);
+    color: var(--blanc);
+}
+
+.add-button:hover {
+    background: var(--vert-hover);
+    transform: translateY(-2px);
+}
+
+/* FILTRES */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.filters input,
+.filters select {
+    height: 44px;
+    padding: 0 14px;
+
+    border: 1px solid var(--bordure);
+    border-radius: 9px;
+
+    background: #fcfdfb;
+    color: var(--texte);
+
+    font-size: 12px;
+    outline: none;
+
+    transition: 0.25s;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 0;
+}
+
+.filters select {
+    min-width: 180px;
+    cursor: pointer;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: var(--vert-principal);
+    box-shadow: 0 0 0 3px rgba(23, 99, 62, 0.09);
+}
+
+.filters input::placeholder {
+    color: #a0aaa3;
+}
+
+/* TABLEAU */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid var(--bordure);
+    border-radius: 11px;
+}
+
+table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #f2f7f3;
+}
+
+th {
+    padding: 16px 15px;
+
+    color: var(--vert-fonce);
+    font-size: 11px;
+    font-weight: 800;
+
+    white-space: nowrap;
+    border-bottom: 1px solid var(--bordure);
+}
+
+td {
+    padding: 13px 15px;
+
+    color: var(--texte);
+    font-size: 12px;
+
+    border-bottom: 1px solid #edf1ed;
+}
+
+tbody tr {
+    transition: background 0.2s;
+}
+
+tbody tr:hover {
+    background: #f8fbf8;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.loading-cell {
+    text-align: center;
+    padding: 30px;
+    color: var(--texte-secondaire);
+}
+
+/* IMAGE ACTUALITE */
+
+.actualite-image {
+    width: 65px;
+    height: 48px;
+
+    object-fit: cover;
+    border-radius: 7px;
+
+    background: var(--vert-clair);
+}
+
+.image-absente {
+    width: 65px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--vert-clair);
+    color: var(--vert-principal);
+
+    border-radius: 7px;
+    font-size: 20px;
+}
+
+/* BADGES */
+
+.statut-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 11px;
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.statut-badge.publie {
+    background: var(--vert-clair);
+    color: var(--vert-principal);
+}
+
+.statut-badge.brouillon {
+    background: var(--orange-fond);
+    color: var(--orange);
+}
+
+/* ACTIONS DU TABLEAU */
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.action-button {
+    padding: 8px 11px;
+
+    background: var(--vert-clair);
+    color: var(--vert-principal);
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.action-button:hover {
+    background: var(--vert-principal);
+    color: var(--blanc);
+}
+
+.action-button.danger {
+    background: var(--rouge-fond);
+    color: var(--rouge);
+}
+
+.action-button.danger:hover {
+    background: var(--rouge);
+    color: var(--blanc);
+}
+
+/* PIED DU TABLEAU */
+
+.table-footer {
+    margin-top: 17px;
+    color: var(--texte-secondaire);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* MESSAGES */
+
+.message-container {
+    margin-bottom: 15px;
+}
+
+.message {
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.message.success {
+    background: var(--vert-clair);
+    color: var(--vert-principal);
+}
+
+.message.error {
+    background: var(--rouge-fond);
+    color: var(--rouge);
+}
+
+.message.info {
+    background: #eaf2fa;
+    color: #315d85;
+}
+
+/* PIED DE PAGE */
+
+.dashboard-footer {
+    margin-top: 40px;
+    padding: 22px 0;
+
+    border-top: 1px solid var(--bordure);
+
+    text-align: center;
+
+    color: var(--texte-secondaire);
+    font-size: 11px;
+}
+
+/* FENETRE MODALE */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(10, 35, 23, 0.65);
+    backdrop-filter: blur(5px);
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 700px;
+    max-height: 92vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--blanc);
+    border-radius: 18px;
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    animation: ouvertureModal 0.3s ease;
+}
+
+@keyframes ouvertureModal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 23px 28px;
+
+    background: var(--vert-fonce);
+    color: var(--blanc);
+}
+
+.modal-header .section-label {
+    color: #a8d6b7;
+}
+
+.modal-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.modal-close {
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--blanc);
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+/* FORMULAIRE */
+
+#actualite-form {
+    padding: 25px 28px;
+    overflow-y: auto;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    color: var(--vert-fonce);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 1px solid var(--bordure);
+    border-radius: 9px;
+
+    background: #fcfdfb;
+    color: var(--texte);
+
+    font-size: 12px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.form-group input {
+    height: 44px;
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--vert-principal);
+    box-shadow: 0 0 0 3px rgba(23, 99, 62, 0.09);
+}
+
+.form-group small {
+    color: var(--texte-secondaire);
+    font-size: 10px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.publication-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px;
+
+    background: #f2f7f3;
+    border-radius: 9px;
+
+    color: var(--vert-fonce);
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.publication-option input {
+    accent-color: var(--vert-principal);
+    width: 16px;
+    height: 16px;
+}
+
+/* BOUTONS MODALE */
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--bordure);
+}
+
+.cancel-button,
+.save-button {
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.cancel-button {
+    background: #edf0ed;
+    color: var(--texte);
+}
+
+.cancel-button:hover {
+    background: #dfe5df;
+}
+
+.save-button {
+    background: var(--vert-principal);
+    color: var(--blanc);
+}
+
+.save-button:hover {
+    background: var(--vert-hover);
+    transform: translateY(-2px);
+}
+
+.save-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* RESPONSIVE TABLETTE */
+
+@media (max-width: 1000px) {
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .main-content {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+        padding: 30px 25px;
+    }
+
+    .actualites-section {
+        padding: 22px;
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 700px) {
+
+    .dashboard {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+        bottom: auto;
+    }
+
+    .logo {
+        margin-bottom: 18px;
+    }
+
+    .sidebar-label {
+        display: none;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 18px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 24px 15px;
+    }
+
+    .topbar h1 {
+        font-size: 24px;
+    }
+
+    .page-intro h2 {
+        font-size: 23px;
+    }
+
+    .actualites-section {
+        padding: 17px;
+        border-radius: 12px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .heading-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .refresh-button,
+    .add-button {
+        width: 100%;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 900px;
+    }
+
+    .modal {
+        padding: 10px;
+    }
+
+    .modal-content {
+        max-height: 95vh;
+        border-radius: 13px;
+    }
+
+    .modal-header {
+        padding: 18px;
+    }
+
+    .modal-header h2 {
+        font-size: 17px;
+    }
+
+    #actualite-form {
+        padding: 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .cancel-button,
+    .save-button {
+        width: 100%;
+    }
+
+    .dashboard-footer {
+        font-size: 10px;
+    }
+}
+
+
+
+/* =====================================
+   BOUTONS D'ACTIONS DES ACTUALITÉS
+===================================== */
+
+.btn-modifier,
+.btn-supprimer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    margin: 3px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: white;
+}
+
+/* Bouton Modifier */
+.btn-modifier {
+    background: #1B5E3B;
+    box-shadow: 0 3px 8px rgba(27, 94, 59, 0.15);
+}
+
+.btn-modifier:hover {
+    background: #14452C;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(27, 94, 59, 0.25);
+}
+
+/* Bouton Supprimer */
+.btn-supprimer {
+    background: #dc3545;
+    box-shadow: 0 3px 8px rgba(220, 53, 69, 0.15);
+}
+
+.btn-supprimer:hover {
+    background: #b02a37;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(220, 53, 69, 0.25);
+}
+
+/* Alignement de la colonne Actions */
+#actualites-table td:last-child {
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Adaptation aux petits écrans */
+@media (max-width: 768px) {
+    .btn-modifier,
+    .btn-supprimer {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+}

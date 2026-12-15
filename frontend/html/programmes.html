@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Découvrez les formations proposées par le Village du Bénin, Université de Lomé.">
+
+    <title>Nos programmes | Village du Bénin</title>
+
+    <link rel="stylesheet" href="/frontend/styles/programmes.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- =========================
+     NAVIGATION
+========================== -->
+
+<header class="header">
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="/frontend/image/logo.jpeg"
+                alt="Logo officiel du Village du Bénin">
+        </a>
+
+        <button class="menu-toggle"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html" data-i18n="nav_home">
+                    Accueil
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html#histoire" data-i18n="nav_history">
+                    Histoire
+                </a>
+            </li>
+
+            <li>
+                <a href="programmes.html"
+                    class="active"
+                    data-i18n="nav_programs">
+                    Programmes
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html#stages" data-i18n="nav_internships">
+                    Stages
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html#contact" data-i18n="nav_contact">
+                    Contact
+                </a>
+            </li>
+
+            <li>
+                <a href="inscription.html"
+                    class="btn-inscription"
+                    data-i18n="nav_register">
+                    S'inscrire
+                </a>
+            </li>
+
+        </ul>
+        <div class="language-selector">
+
+    <button type="button"
+        class="language-btn"
+        data-language="fr">
+        FR
+    </button>
+
+    <span>|</span>
+
+    <button type="button"
+        class="language-btn"
+        data-language="en">
+        EN
+    </button>
+
+</div>
+
+    </nav>
+</header>
+
+    <!-- =========================
+         HERO PROGRAMMES
+    ========================== -->
+
+    <main>
+
+       <section class="hero-programmes">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-contenu">
+
+        <span class="hero-surtitre"
+            data-i18n="programs_hero_subtitle">
+            VILLAGE DU BÉNIN · UNIVERSITÉ DE LOMÉ
+        </span>
+
+        <h1>
+            <span data-i18n="programs_hero_title_start">Découvrez nos</span>
+            <span data-i18n="programs_hero_title_highlight">programmes</span>
+            <span data-i18n="programs_hero_title_end">de formation</span>
+        </h1>
+
+        <p data-i18n="programs_hero_description">
+            Développez vos compétences, enrichissez vos connaissances
+            et préparez votre avenir professionnel grâce à nos
+            formations.
+        </p>
+
+        <div class="hero-boutons">
+
+            <a href="#formations"
+                class="btn-principal"
+                data-i18n="programs_hero_button_1">
+                Découvrir les formations
+            </a>
+
+            <a href="inscription.html"
+                class="btn-secondaire"
+                data-i18n="programs_hero_button_2">
+                Commencer mon inscription
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-indicateur">
+
+        <span></span>
+
+        <span data-i18n="programs_hero_indicator">
+            Explorez nos formations
+        </span>
+
+    </div>
+
+</section>
+
+
+        <!-- =========================
+             INTRODUCTION
+        ========================== -->
+
+        <section class="introduction section-container">
+
+    <div class="introduction-texte">
+
+        <span class="surtitre"
+            data-i18n="programs_intro_label">
+            NOS FORMATIONS
+        </span>
+
+        <h2>
+            <span data-i18n="programs_intro_title_start">
+                Une formation adaptée à votre
+            </span>
+            <span data-i18n="programs_intro_title_highlight">
+                avenir professionnel
+            </span>
+        </h2>
+
+        <p data-i18n="programs_intro_description">
+            Le Village du Bénin propose des parcours de formation
+            destinés à développer les compétences professionnelles
+            et à accompagner les apprenants dans leur évolution.
+        </p>
+
+    </div>
+
+    <div class="introduction-chiffre">
+
+        <strong>03</strong>
+
+        <span data-i18n="programs_intro_counter">
+            Programmes de formation présentés
+        </span>
+
+    </div>
+
+</section>
+
+        <!-- =========================
+             FORMATIONS
+        ========================== -->
+
+        
+<section class="section-formations" id="formations">
+
+    <div class="section-container">
+
+        <div class="section-entete">
+
+            <span class="surtitre" data-i18n="programs_section_label">
+                CHOISISSEZ VOTRE PARCOURS
+            </span>
+
+            <h2 data-i18n="programs_section_title">
+                Nos programmes de formation
+            </h2>
+
+            <p data-i18n="programs_section_description">
+                Explorez nos différentes formations et trouvez
+                le parcours qui correspond à vos ambitions.
+            </p>
+
+        </div>
+
+
+        <div class="formations-grille">
+
+            <!-- FORMATION 1 -->
+
+            <article class="formation-card">
+
+                <div class="formation-image">
+                    <img src="/frontend/image/assistantat-administratif.jpg.jpg"
+                        alt="Formation en Assistantat Administratif">
+
+                    <span class="formation-numero">01</span>
+                </div>
+
+                <div class="formation-contenu">
+
+                    <span class="formation-categorie"
+                        data-i18n="programs_card_1_category">
+                        LICENCE PROFESSIONNELLE
+                    </span>
+
+                    <h3 data-i18n="programs_card_1_title">
+                        Assistantat Administratif
+                    </h3>
+
+                    <p data-i18n="programs_card_1_description">
+                        Développez des compétences en gestion
+                        administrative, organisation, communication
+                        professionnelle et assistance aux activités
+                        d'une organisation.
+                    </p>
+
+                    <a href="inscription.html" class="formation-lien">
+                        <span data-i18n="programs_card_button">
+                            Découvrir cette formation
+                        </span>
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- FORMATION 2 -->
+
+            <article class="formation-card">
+
+                <div class="formation-image">
+                    <img src="/frontend/image/Secrétariat Commercial Bilingue,.jpg"
+                        alt="Formation en Secrétariat Commercial Bilingue">
+
+                    <span class="formation-numero">02</span>
+                </div>
+
+                <div class="formation-contenu">
+
+                    <span class="formation-categorie"
+                        data-i18n="programs_card_2_category">
+                        BTS
+                    </span>
+
+                    <h3 data-i18n="programs_card_2_title">
+                        Secrétariat Commercial Bilingue
+                    </h3>
+
+                    <p data-i18n="programs_card_2_description">
+                        Acquérez des compétences en secrétariat,
+                        communication commerciale, organisation
+                        du travail et expression professionnelle
+                        en deux langues.
+                    </p>
+
+                    <a href="inscription.html" class="formation-lien">
+                        <span data-i18n="programs_card_button">
+                            Découvrir cette formation
+                        </span>
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- FORMATION 3 -->
+
+            <article class="formation-card">
+
+                <div class="formation-image">
+                    <img src="/frontend/image/tourisme-loisirs.jpg.jpg"
+                        alt="Formation en Tourisme et Loisirs">
+
+                    <span class="formation-numero">03</span>
+                </div>
+
+                <div class="formation-contenu">
+
+                    <span class="formation-categorie"
+                        data-i18n="programs_card_3_category">
+                        BTS
+                    </span>
+
+                    <h3 data-i18n="programs_card_3_title">
+                        Tourisme et Loisirs
+                    </h3>
+
+                    <p data-i18n="programs_card_3_description">
+                        Découvrez les domaines du tourisme,
+                        de l'accueil, de l'organisation des activités
+                        touristiques et de la valorisation des
+                        destinations.
+                    </p>
+
+                    <a href="inscription.html" class="formation-lien">
+                        <span data-i18n="programs_card_button">
+                            Découvrir cette formation
+                        </span>
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- =========================================
+     FORMATIONS LINGUISTIQUES
+========================================= -->
+
+
+<section class="section-linguistique" id="linguistique">
+
+    <div class="section-container">
+
+        <div class="linguistique-entete">
+
+            <span class="surtitre" data-i18n="programs_lang_label">
+                OUVERTURE SUR LE MONDE
+            </span>
+
+            <h2>
+                <span data-i18n="programs_lang_title_start">Nos formations</span>
+                <span data-i18n="programs_lang_title_highlight">linguistiques</span>
+            </h2>
+
+            <p data-i18n="programs_lang_description">
+                Apprendre une langue, découvrir de nouvelles
+                opportunités ! Le Village du Bénin accompagne
+                les étudiants, particuliers et professionnels
+                dans le développement de leurs compétences linguistiques.
+            </p>
+
+        </div>
+
+        <div class="linguistique-grille">
+
+            <article class="linguistique-carte">
+
+                <div class="linguistique-icon">🇫🇷</div>
+
+                <span class="linguistique-tag" data-i18n="programs_lang_1_tag">
+                    FRANÇAIS
+                </span>
+
+                <h3 data-i18n="programs_lang_1_title">
+                    Français Langue Étrangère (FLE)
+                </h3>
+
+                <p data-i18n="programs_lang_1_description">
+                    Développez votre expression orale et écrite,
+                    améliorez votre compréhension et gagnez en
+                    confiance dans la pratique du français.
+                </p>
+
+                <a href="inscription.html">
+                    <span data-i18n="programs_lang_button">En savoir plus</span>
+                    <span>→</span>
+                </a>
+
+            </article>
+
+            <article class="linguistique-carte linguistique-featured">
+
+                <div class="linguistique-icon">🌍</div>
+
+                <span class="linguistique-tag" data-i18n="programs_lang_2_tag">
+                    IMMERSION
+                </span>
+
+                <h3 data-i18n="programs_lang_2_title">
+                    Programmes d'immersion francophone
+                </h3>
+
+                <p data-i18n="programs_lang_2_description">
+                    Découvrez la langue française et les cultures
+                    francophones à travers une expérience immersive
+                    favorisant les échanges et la pratique.
+                </p>
+
+                <a href="inscription.html">
+                    <span data-i18n="programs_lang_button">En savoir plus</span>
+                    <span>→</span>
+                </a>
+
+            </article>
+
+            <article class="linguistique-carte">
+
+                <div class="linguistique-icon">🇬🇧</div>
+
+                <span class="linguistique-tag" data-i18n="programs_lang_3_tag">
+                    ANGLAIS
+                </span>
+
+                <h3 data-i18n="programs_lang_3_title">
+                    Cours d'anglais
+                </h3>
+
+                <p data-i18n="programs_lang_3_description">
+                    Renforcez vos compétences en anglais pour
+                    vos études, votre vie professionnelle et
+                    vos échanges à l'international.
+                </p>
+
+                <a href="inscription.html">
+                    <span data-i18n="programs_lang_button">En savoir plus</span>
+                    <span>→</span>
+                </a>
+
+            </article>
+
+        </div>
+
+        <div class="linguistique-atouts">
+
+            <div>
+                <span class="linguistique-check">✓</span>
+                <strong data-i18n="programs_lang_advantage_1">
+                    Méthode pratique et interactive
+                </strong>
+            </div>
+
+            <div>
+                <span class="linguistique-check">✓</span>
+                <strong data-i18n="programs_lang_advantage_2">
+                    Apprentissage adapté
+                </strong>
+            </div>
+
+            <div>
+                <span class="linguistique-check">✓</span>
+                <strong data-i18n="programs_lang_advantage_3">
+                    Attestation de formation
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="linguistique-action">
+
+            <a href="inscription.html">
+                <span data-i18n="programs_lang_final_button">
+                    Découvrir nos formations
+                </span>
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- =========================
+             NOS AVANTAGES
+        ========================== -->
+
+        
+<section class="section-avantages" id="avantages">
+
+    <div class="section-container">
+
+        <div class="section-entete">
+
+            <span class="surtitre" data-i18n="programs_advantages_label">
+                POURQUOI NOUS CHOISIR ?
+            </span>
+
+            <h2 data-i18n="programs_advantages_title">
+                Bien plus qu'une formation
+            </h2>
+
+            <p data-i18n="programs_advantages_description">
+                Un environnement qui encourage l'apprentissage,
+                l'ouverture et le développement des compétences.
+            </p>
+
+        </div>
+
+
+        <div class="avantages-grille">
+
+            <article class="avantage-card">
+
+                <div class="avantage-icon">✦</div>
+
+                <h3 data-i18n="programs_advantage_1_title">
+                    Un cadre d'apprentissage
+                </h3>
+
+                <p data-i18n="programs_advantage_1_description">
+                    Un environnement destiné à favoriser
+                    l'acquisition des connaissances et
+                    l'épanouissement des apprenants.
+                </p>
+
+            </article>
+
+
+            <article class="avantage-card">
+
+                <div class="avantage-icon">◎</div>
+
+                <h3 data-i18n="programs_advantage_2_title">
+                    Une ouverture culturelle
+                </h3>
+
+                <p data-i18n="programs_advantage_2_description">
+                    Une expérience qui encourage les échanges,
+                    la découverte et l'ouverture sur différentes
+                    cultures.
+                </p>
+
+            </article>
+
+
+            <article class="avantage-card">
+
+                <div class="avantage-icon">↗</div>
+
+                <h3 data-i18n="programs_advantage_3_title">
+                    Des compétences pratiques
+                </h3>
+
+                <p data-i18n="programs_advantage_3_description">
+                    Des parcours orientés vers le développement
+                    de connaissances et de compétences utiles
+                    dans le monde professionnel.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- =========================
+             APPEL À L'ACTION
+        ========================== -->
+
+        
+<section class="section-cta">
+
+    <div class="cta-contenu">
+
+        <span class="surtitre" data-i18n="programs_cta_label">
+            VOTRE AVENIR COMMENCE ICI
+        </span>
+
+        <h2 data-i18n="programs_cta_title">
+            Prêt à construire votre avenir avec nous ?
+        </h2>
+
+        <p data-i18n="programs_cta_description">
+            Découvrez nos formations et faites le premier pas
+            vers votre projet professionnel.
+        </p>
+
+        <a href="inscription.html" class="btn-principal">
+
+            <span data-i18n="programs_cta_button">
+                Accéder au formulaire d'inscription
+            </span>
+
+            <span>→</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    
+<footer class="footer">
+
+    <div class="footer-contenu">
+
+        <div class="footer-identite">
+            <a href="index.html" class="logo footer-logo">
+                <span class="logo-symbole">VB</span>
+
+                <span class="logo-texte">
+                    <strong>Village du Bénin</strong>
+                    <small>Université de Lomé</small>
+                </span>
+            </a>
+
+            <p data-i18n="footer_description">
+                Un espace de formation, de découverte
+                et d'ouverture culturelle.
+            </p>
+        </div>
+
+        <div class="footer-contact">
+            <h3 data-i18n="footer_contact_title">Nous contacter</h3>
+            <p>01 BP 3724 Lomé - Togo</p>
+            <a href="mailto:contact@villagedubenin.tg">
+                cirelvb@gmail.com
+            </a>
+        </div>
+
+        <div class="footer-liens">
+            <h3 data-i18n="footer_quick_links">Liens rapides</h3>
+            <a href="index.html" data-i18n="nav_home">Accueil</a>
+            <a href="programmes.html" data-i18n="nav_programs">Programmes</a>
+            <a href="inscription.html" data-i18n="footer_registration">Inscription</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bas">
+        <p>
+            © <span id="annee"></span> Village du Bénin —
+            <span data-i18n="footer_rights">
+                Université de Lomé. Tous droits réservés.
+            </span>
+        </p>
+    </div>
+
+</footer>
+
+
+    <script src="/frontend/js/programmes.js"></script>
+    <script src="/frontend/js/translations.js"></script>
+
+</body>
+</html>

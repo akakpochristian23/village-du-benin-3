@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestion des étudiants et des demandes de groupes du Village du Bénin.">
+    <title>Gestion des étudiants | Village du Bénin</title>
+    <link rel="stylesheet" href="/frontend/styles/gestion-etudiants.css">
+    <script src="/frontend/js/gestion-etudiants.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- MENU MOBILE -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox">
+
+    <label for="menu-toggle" class="mobile-menu-button" aria-label="Ouvrir ou fermer le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
+
+    <label for="menu-toggle" class="sidebar-overlay" aria-label="Fermer le menu"></label>
+
+    <!-- BARRE LATÉRALE -->
+    <aside class="sidebar">
+
+        <a href="index.html" class="logo">
+            <img src="/frontend/image/logo.jpeg" alt="Logo officiel du Village du Bénin">
+            <span>Village du Bénin</span>
+        </a>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">▦ Tableau de bord</a>
+            <a href="gestion-inscriptions.html" class="nav-link">▤ Inscriptions</a>
+            <a href="annees-academiques.html" class="nav-link">▣ Années académiques</a>
+            <a href="gestion-etudiants.html" class="nav-link active">♙ Étudiants</a>
+            <a href="parametres.html" class="nav-link">⚙ Paramètres</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-info">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong id="admin-name">Administrateur</strong>
+                    <small id="admin-role">Administration</small>
+                </div>
+            </div>
+
+            <button type="button" id="logout-button" class="logout-button">
+                Déconnexion
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="topbar-label">ESPACE DE GESTION</span>
+                <h1>Gestion des étudiants</h1>
+            </div>
+
+            <button type="button" id="refresh-button" class="refresh-button">
+                ↻ Actualiser
+            </button>
+        </header>
+
+        <section class="page-intro">
+            <span class="section-label">SUIVI DES FORMATIONS</span>
+            <h2>Gestion des dossiers</h2>
+            <p>
+                Consultez les demandes de groupes pour les formations linguistiques
+                et les inscriptions individuelles aux formations professionnelles
+                du Village du Bénin.
+            </p>
+        </section>
+
+        <!-- STATISTIQUES -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon">♙</div>
+                <div>
+                    <span>Total des dossiers</span>
+                    <strong id="stat-total">—</strong>
+                    <small>Dossiers enregistrés</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">文</div>
+                <div>
+                    <span>Demandes de groupes linguistiques</span>
+                    <strong id="stat-linguistique">—</strong>
+                    <small>Demandes reçues</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">▤</div>
+                <div>
+                    <span>Formations professionnelles</span>
+                    <strong id="stat-professionnelle">—</strong>
+                    <small>Étudiants inscrits</small>
+                </div>
+            </article>
+
+            <article class="stat-card stat-year">
+                <div class="stat-icon">▣</div>
+                <div>
+                    <span>Année académique active</span>
+                    <strong id="stat-annee">—</strong>
+                    <small>Année de référence</small>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- GESTION DES DOSSIERS -->
+        <section class="students-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">RÉPERTOIRE</span>
+                    <h2>Suivi des dossiers</h2>
+                    <p>
+                        Consultez les demandes de groupes et les inscriptions professionnelles.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ONGLETS -->
+            <div class="tabs" role="tablist" aria-label="Catégories de formation">
+
+                <button type="button"
+                    class="tab-button active"
+                    data-category="linguistique"
+                    role="tab"
+                    aria-selected="true">
+                    Formations linguistiques
+                    <span id="count-linguistique">0</span>
+                </button>
+
+                <button type="button"
+                    class="tab-button"
+                    data-category="professionnelle"
+                    role="tab"
+                    aria-selected="false">
+                    Formations professionnelles
+                    <span id="count-professionnelle">0</span>
+                </button>
+
+            </div>
+
+            <!-- FILTRES -->
+            <div class="filters-panel">
+
+                <div class="filter-field search-field">
+                    <label for="recherche-etudiant" id="label-recherche">
+                        Rechercher une demande
+                    </label>
+                    <input type="search"
+                        id="recherche-etudiant"
+                        placeholder="Nom, encadreur, établissement, e-mail...">
+                </div>
+
+                <div class="filter-field">
+                    <label for="filtre-programme">Programme</label>
+                    <select id="filtre-programme">
+                        <option value="">Tous les programmes</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="filtre-annee">Année académique</label>
+                    <select id="filtre-annee">
+                        <option value="">Toutes les années</option>
+                    </select>
+                </div>
+
+                <button type="button" id="reset-filtres" class="reset-button">
+                    Réinitialiser
+                </button>
+
+            </div>
+
+            <!-- ACTIONS DU TABLEAU -->
+            <div class="table-toolbar">
+                <p id="nombre-etudiants">Chargement des dossiers...</p>
+
+                <div class="export-actions">
+                    <button type="button" id="export-csv" class="export-button">
+                        ↓ Exporter Excel
+                    </button>
+
+                    <button type="button" id="print-button" class="print-button">
+                        Imprimer / PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- TABLEAU -->
+            <div class="table-container">
+                <table>
+                    <thead id="tableau-entete">
+                        <tr>
+                            <th>Encadreur</th>
+                            <th>Établissement</th>
+                            <th>Formation</th>
+                            <th>Effectif</th>
+                            <th>Période du séjour</th>
+                            <th>Année académique</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="etudiants-table">
+                        <tr>
+                            <td colspan="8" class="empty-message">
+                                Chargement des dossiers...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="pagination-container">
+                <span id="pagination-info">0 résultat</span>
+
+                <div class="pagination-controls">
+                    <button type="button" id="page-precedente" disabled>
+                        Précédent
+                    </button>
+
+                    <span id="page-actuelle">1 / 1</span>
+
+                    <button type="button" id="page-suivante" disabled>
+                        Suivant
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            © <span id="current-year"></span>
+            Village du Bénin · Université de Lomé
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- MODALE DE DÉTAILS -->
+<div id="modal-etudiant" class="modal-etudiant">
+    <div class="modal-contenu">
+
+        <div class="modal-entete">
+            <div>
+                <span class="section-label">DÉTAILS DU DOSSIER</span>
+                <h2 id="titre-modal">Informations du dossier</h2>
+            </div>
+
+            <button type="button"
+                id="fermer-modal"
+                class="fermer-modal"
+                aria-label="Fermer">
+                &times;
+            </button>
+        </div>
+
+        <div id="details-etudiant"></div>
+
+        <div class="modal-pied">
+            <button type="button" id="bouton-fermer-modal" class="bouton-fermer">
+                Fermer
+            </button>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

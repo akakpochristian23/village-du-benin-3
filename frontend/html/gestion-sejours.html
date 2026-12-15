@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des séjours de groupe | Village du Bénin</title>
+
+    <link rel="stylesheet" href="../styles/dashboard.css">
+    <link rel="stylesheet" href="../styles/gestion-sejours.css">
+</head>
+
+<body>
+
+    <main class="sejours-container">
+
+        <div class="sejours-header">
+            <div>
+                <span class="sejours-surtitre">ESPACE ADMINISTRATION</span>
+                <h1>Gestion des séjours de groupe</h1>
+                <p>Consultez et gérez les demandes de séjour des établissements partenaires.</p>
+            </div>
+        </div>
+
+        <section class="sejours-filtres">
+            <div class="champ-recherche">
+                <span aria-hidden="true">⌕</span>
+                <input
+                    type="search"
+                    id="rechercheSejour"
+                    placeholder="Rechercher une demande..."
+                    aria-label="Rechercher une demande"
+                >
+            </div>
+
+            <select id="filtreStatut" aria-label="Filtrer par statut">
+                <option value="">Tous les statuts</option>
+                <option value="En attente">En attente</option>
+                <option value="Validée">Validées</option>
+                <option value="Rejetée">Rejetées</option>
+            </select>
+        </section>
+
+        <section class="table-responsive">
+            <table class="sejours-table">
+                <thead>
+                    <tr>
+                        <th>Encadreur</th>
+                        <th>Établissement</th>
+                        <th>Pays d'origine</th>
+                        <th>Effectif</th>
+                        <th>Arrivée</th>
+                        <th>Départ</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listeSejours">
+                    <tr>
+                        <td colspan="8" class="message-vide">
+                            Chargement des demandes...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="../js/gestion-sejours.js"></script>
+
+</body>
+</html>

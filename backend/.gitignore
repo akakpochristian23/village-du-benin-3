@@ -1,0 +1,18 @@
+# Dépendances Node.js
+node_modules/
+
+# Variables secrètes
+.env
+.env.*
+!.env.example
+
+# Photos de passeports
+/uploads/passeports/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log

@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Actualités | Village du Bénin</title>
+
+    <meta name="description" content="Découvrez les actualités, événements et activités du Village du Bénin à l'Université de Lomé.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/frontend/styles/actualites.css">
+
+   
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    
+<header class="header">
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="/frontend/image/logo.jpeg" alt="Logo du Village du Bénin">
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <ul class="nav-links">
+            <li><a href="index.html" data-i18n="nav_home">Accueil</a></li>
+            <li><a href="histoire.html" data-i18n="nav_history">Histoire</a></li>
+            <li><a href="programmes.html" data-i18n="nav_programs">Programmes</a></li>
+            <li><a href="actualites.html" class="active" data-i18n="nav_news">Actualités</a></li>
+            <li><a href="index.html#contact" data-i18n="nav_contact">Contact</a></li>
+
+            <!-- SÉLECTEUR DE LANGUE -->
+            <li class="language-selector">
+                <button type="button" class="language-btn" data-language="fr">FR</button>
+                <span>|</span>
+                <button type="button" class="language-btn" data-language="en">EN</button>
+            </li>
+        </ul>
+
+        <a href="inscription.html" class="btn-inscription" data-i18n="nav_register">
+            S'inscrire
+        </a>
+
+    </nav>
+</header>
+
+
+
+    <main>
+
+        <!-- BANNIÈRE -->
+
+        
+<section class="actualites-hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-label" data-i18n="news_hero_label">
+            VILLAGE DU BÉNIN · UNIVERSITÉ DE LOMÉ
+        </span>
+
+        <h1>
+            <span data-i18n="news_hero_title_start">Nos actualités</span>
+            <span data-i18n="news_hero_title_highlight">et événements</span>
+        </h1>
+
+        <p data-i18n="news_hero_description">
+            Découvrez les nouvelles, les activités et les moments
+            importants qui font vivre le Village du Bénin.
+        </p>
+
+        <a href="#toutes-actualites" class="hero-button">
+            <span data-i18n="news_hero_button">Explorer les actualités</span>
+            <span>→</span>
+        </a>
+
+    </div>
+
+    <div class="hero-bottom">
+        <span data-i18n="news_hero_bottom">INFORMATION · FORMATION · CULTURE</span>
+    </div>
+
+</section>
+
+
+        <!-- ACTUALITÉ À LA UNE -->
+
+        
+<section class="featured-section section-container"
+    id="featured-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label" data-i18n="news_featured_label">
+                À NE PAS MANQUER
+            </span>
+            <h2 data-i18n="news_featured_title">À la une</h2>
+        </div>
+
+        <span class="heading-decoration"></span>
+    </div>
+
+    <article class="featured-article" id="featured-article">
+
+        <div class="featured-image">
+
+            <img
+                id="featured-image"
+                src=""
+                alt="Actualité à la une">
+
+            <span class="image-category" id="featured-category">
+                Actualité
+            </span>
+
+        </div>
+
+        <div class="featured-content">
+
+            <span class="article-date" id="featured-date">
+                ACTUALITÉ À LA UNE
+            </span>
+
+            <h3 id="featured-title">
+                Chargement des actualités...
+            </h3>
+
+            <p id="featured-description">
+                Découvrez les dernières informations du Village du Bénin.
+            </p>
+
+            <button
+                class="read-more"
+                id="featured-read-more"
+                type="button">
+                <span data-i18n="news_featured_read_more">Lire l'article</span>
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+        <!-- TOUTES LES ACTUALITÉS -->
+
+        
+<section class="all-news section-container"
+    id="toutes-actualites">
+
+    <div class="section-heading news-heading">
+
+        <div>
+            <span class="section-label" data-i18n="news_all_label">RESTEZ INFORMÉS</span>
+
+            <h2 data-i18n="news_all_title">Dernières actualités</h2>
+
+            <p data-i18n="news_all_description">
+                Retrouvez les informations et les temps forts
+                de notre établissement.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- RECHERCHE -->
+
+    <div class="news-toolbar">
+
+        <div class="news-search">
+            <span>⌕</span>
+
+            <input
+                type="search"
+                id="news-search"
+                placeholder="Rechercher une actualité..."
+                data-i18n-placeholder="news_search_placeholder"
+                aria-label="Rechercher une actualité">
+        </div>
+
+        <span class="news-counter" id="news-counter">
+            Chargement...
+        </span>
+
+    </div>
+
+
+    <!-- FILTRES DYNAMIQUES -->
+
+    <div class="news-filters" id="news-filters">
+
+        <button
+            class="filter-btn active"
+            data-filter="all"
+            type="button"
+            data-i18n="news_filter_all">
+            Toutes
+        </button>
+
+    </div>
+
+
+    <!-- CARTES GÉNÉRÉES DEPUIS L'API -->
+
+    <div class="news-grid" id="news-grid">
+
+        <p id="news-loading">
+            Chargement des actualités...
+        </p>
+
+    </div>
+
+
+    <!-- AUCUN RÉSULTAT -->
+
+    <div class="no-results" id="no-results" hidden>
+
+        <span>⌕</span>
+
+        <h3 data-i18n="news_no_results_title">Aucune actualité trouvée</h3>
+
+        <p data-i18n="news_no_results_description">
+            Essaie un autre mot-clé ou une autre catégorie.
+        </p>
+
+    </div>
+
+</section>
+
+        <!-- ÉVÉNEMENTS -->
+
+        
+<section class="events-section">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label" data-i18n="news_events_label">À VENIR</span>
+
+                <h2 data-i18n="news_events_title">Nos événements</h2>
+
+                <p data-i18n="news_events_description">
+                    Les rendez-vous et activités à suivre.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="events-card">
+
+            <div class="events-icon">
+                ✦
+            </div>
+
+            <div class="events-text">
+
+                <span data-i18n="news_events_agenda">AGENDA DU VILLAGE DU BÉNIN</span>
+
+                <h3 data-i18n="news_events_message">
+                    Les prochains rendez-vous seront bientôt annoncés.
+                </h3>
+
+                <p data-i18n="news_events_note">
+                    Consultez régulièrement cette page pour découvrir
+                    les prochaines activités et manifestations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- APPEL À L'ACTION -->
+
+        
+<section class="news-cta">
+
+    <div class="cta-content">
+
+        <span data-i18n="news_cta_label">VILLAGE DU BÉNIN</span>
+
+        <h2 data-i18n="news_cta_title">
+            Restez connectés à notre actualité.
+        </h2>
+
+        <p data-i18n="news_cta_description">
+            Suivez la vie et les activités du Village du Bénin.
+        </p>
+
+        <a
+            href="https://www.instagram.com/cirelvb/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-button">
+            <span data-i18n="news_cta_button">Suivre notre actualité</span>
+            <span>↗</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+
+    <!-- FENÊTRE DE LECTURE D'ARTICLE -->
+
+    
+<div class="article-modal"
+    id="article-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true">
+
+    <div class="modal-overlay" data-close-modal></div>
+
+    <div class="modal-content">
+
+        <button
+            class="modal-close"
+            id="modal-close"
+            type="button"
+            aria-label="Fermer l'article"
+            data-i18n-aria-label="news_modal_close">
+            ×
+        </button>
+
+        <img src="" alt="" id="modal-image">
+
+        <div class="modal-body">
+
+            <span class="modal-category" id="modal-category"></span>
+
+            <h2 id="modal-title"></h2>
+
+            <p id="modal-description"></p>
+
+            <span class="modal-signature"
+                data-i18n="news_modal_signature">
+                Village du Bénin · Université de Lomé
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PIED DE PAGE -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <a href="index.html" class="footer-logo">
+                VILLAGE DU BÉNIN
+            </a>
+
+            <p data-i18n="news_footer_description">
+                Un espace de formation, de partage
+                et de découverte culturelle.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3 data-i18n="news_footer_navigation">Navigation</h3>
+
+            <a href="index.html" data-i18n="nav_home">Accueil</a>
+            <a href="histoire.html" data-i18n="nav_history">Histoire</a>
+            <a href="programmes.html" data-i18n="nav_programs">Programmes</a>
+            <a href="actualites.html" data-i18n="nav_news">Actualités</a>
+
+        </div>
+
+        <div class="footer-contact">
+
+            <h3 data-i18n="news_footer_contact">Contact</h3>
+
+            <p data-i18n="news_footer_address">
+                Université de Lomé, Togo
+            </p>
+
+            <a href="mailto:cirelvb@gmail.com">
+                cirelvb@gmail.com
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p data-i18n="news_footer_copyright">
+            © 2026 Village du Bénin. Tous droits réservés.
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="/frontend/js/translations.js"></script>
+<script src="/frontend/js/actualites.js"></script>
+</body>
+</html>

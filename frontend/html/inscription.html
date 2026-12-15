@@ -1,0 +1,1046 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Formulaire officiel d'inscription au Village du Bénin de l'Université de Lomé.">
+    <meta name="theme-color" content="#17613D">
+
+    <title>Inscription | Village du Bénin</title>
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/frontend/styles/inscription.css">
+</head>
+
+<body>
+
+    <!-- EN-TÊTE -->
+
+    
+
+<header class="entete-inscription">
+
+    <a href="/" class="logo-inscription">
+    <img
+        src="../image/logo.jpeg"
+        alt="Logo du Village du Bénin"
+        class="logo-inscription-image">
+    
+    </a>
+
+    <div class="actions-entete-inscription">
+
+        <a href="/" class="retour-accueil">
+            <i class="fas fa-arrow-left"></i>
+            <span data-i18n="register_back_home">Retour à l'accueil</span>
+        </a>
+
+        <div class="language-selector">
+            <button type="button" class="language-btn" data-language="fr">FR</button>
+            <span>|</span>
+            <button type="button" class="language-btn" data-language="en">EN</button>
+        </div>
+
+    </div>
+
+</header>
+
+
+
+
+    <!-- CONTENU PRINCIPAL -->
+
+    <main class="conteneur-inscription">
+
+        
+<section class="introduction-inscription">
+
+    <span class="surtitre">
+        <i class="fas fa-file-signature"></i>
+        <span data-i18n="register_intro_label">Candidature et admission</span>
+    </span>
+
+    <h1>
+        <span data-i18n="register_intro_title">Votre parcours commence</span>
+        <span data-i18n="register_intro_highlight">ici.</span>
+    </h1>
+
+    <p data-i18n="register_intro_description">
+        Choisissez votre type de formation et remplissez
+        le formulaire correspondant à votre demande.
+    </p>
+
+</section>
+
+
+<!-- CHOIX DU TYPE DE FORMATION -->
+
+<section class="carte-inscription">
+
+    <div class="entete-carte">
+        <div>
+            <span class="petit-titre" data-i18n="register_form_label">FORMULAIRE D'INSCRIPTION</span>
+            <h2 data-i18n="register_type_title">Quel type de formation souhaitez-vous suivre ?</h2>
+            <p data-i18n="register_type_description">Choisissez une option pour continuer.</p>
+        </div>
+    </div>
+
+
+    <div class="choix-type-inscription">
+
+        <label class="carte-type">
+
+            <input
+                type="radio"
+                name="typeInscription"
+                value="professionnelle"
+                id="type-professionnelle"
+            >
+
+            <span class="icone-type">
+                <i class="fas fa-graduation-cap"></i>
+            </span>
+
+            <strong data-i18n="register_professional_title">Formation professionnelle</strong>
+
+            <span data-i18n="register_professional_description">
+                Inscription individuelle aux formations
+                diplômantes du Village du Bénin.
+            </span>
+
+            <span class="indication-type">
+                <span data-i18n="register_choose_training">Choisir cette formation</span>
+                <i class="fas fa-arrow-right"></i>
+            </span>
+
+        </label>
+
+
+        <label class="carte-type">
+
+            <input
+                type="radio"
+                name="typeInscription"
+                value="linguistique"
+                id="type-linguistique"
+            >
+
+            <span class="icone-type">
+                <i class="fas fa-globe-africa"></i>
+            </span>
+
+            <strong data-i18n="register_language_title">Formation linguistique</strong>
+
+            <span data-i18n="register_language_description">
+                Demande de séjour pour un groupe
+                d'étudiants souhaitant suivre une formation linguistique.
+            </span>
+
+            <span class="indication-type">
+                <span data-i18n="register_choose_training">Choisir cette formation</span>
+                <i class="fas fa-arrow-right"></i>
+            </span>
+
+        </label>
+
+    </div>
+
+
+    <!-- =====================================
+         FORMULAIRE PROFESSIONNEL
+    ====================================== -->
+
+    <form id="formulaire-professionnel" hidden>
+
+        <input
+            type="hidden"
+            name="typeInscription"
+            value="professionnelle"
+        >
+
+        <div class="separateur-formulaire"></div>
+
+        <div class="titre-etape">
+
+            <span class="numero-section">01</span>
+
+            <div>
+                <h3 data-i18n="register_individual_title">Inscription individuelle</h3>
+
+                <p data-i18n="register_individual_description">
+                    Renseignez vos informations personnelles
+                    pour votre inscription à une formation professionnelle.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- FORMATION SOUHAITÉE -->
+
+        <div class="section-formulaire">
+
+            <h4>
+                <i class="fas fa-book-open"></i>
+                <span data-i18n="register_desired_training">Formation souhaitée</span>
+            </h4>
+
+            <div class="grille-champs">
+
+                <div class="champ champ-complet">
+
+                    <label for="formation-professionnelle">
+                        <span data-i18n="register_select_training">Choisissez votre formation</span>
+                        <span>*</span>
+                    </label>
+
+                    <select
+                        id="formation-professionnelle"
+                        name="formation"
+                        required
+                    >
+                        <option value="" data-i18n="register_training_placeholder">
+                            Sélectionnez une formation
+                        </option>
+
+                        <option value="Licence professionnelle Assistantat Administratif" data-i18n="register_training_admin">
+                            Licence professionnelle - Assistantat Administratif
+                        </option>
+
+                        <option value="BTS Secrétariat Commercial Bilingue" data-i18n="register_training_secretarial">
+                            BTS - Secrétariat Commercial Bilingue
+                        </option>
+
+                        <option value="BTS Tourisme et Loisirs" data-i18n="register_training_tourism">
+                            BTS - Tourisme et Loisirs
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+                <!-- INFORMATIONS PERSONNELLES -->
+
+<div class="section-formulaire">
+
+    <h4>
+        <i class="fas fa-user"></i>
+        <span data-i18n="register_personal_info">Informations personnelles</span>
+    </h4>
+
+    <div class="grille-champs">
+
+        <div class="champ">
+
+            <label for="pro-nom">
+                <span data-i18n="register_last_name">Nom</span>
+                <span>*</span>
+            </label>
+
+            <input
+                type="text"
+                id="pro-nom"
+                name="nom"
+                required
+                minlength="2"
+                maxlength="50"
+                pattern="[A-Za-zÀ-ÿ '-]+"
+                title="Le nom doit contenir uniquement des lettres."
+            >
+
+        </div>
+
+        <div class="champ">
+
+            <label for="pro-prenom">
+                <span data-i18n="register_first_name">Prénom(s)</span>
+                <span>*</span>
+            </label>
+
+            <input
+                type="text"
+                id="pro-prenom"
+                name="prenom"
+                required
+                minlength="2"
+                maxlength="80"
+                pattern="[A-Za-zÀ-ÿ '-]+"
+                title="Les prénoms doivent contenir uniquement des lettres."
+            >
+
+        </div>
+
+        <div class="champ">
+
+            <label for="pro-date-naissance">
+                <span data-i18n="register_birth_date">Date de naissance</span>
+                <span>*</span>
+            </label>
+
+            <input
+                type="date"
+                id="pro-date-naissance"
+                name="dateNaissance"
+                required
+                max="2026-11-12"
+                title="La date de naissance ne peut pas être dans le futur."
+            >
+
+        </div>
+
+        <div class="champ">
+
+            <label for="pro-lieu-naissance" data-i18n="register_birth_place">
+                Lieu de naissance
+            </label>
+
+            <input
+                type="text"
+                id="pro-lieu-naissance"
+                name="lieuNaissance"
+                maxlength="100"
+                pattern="[A-Za-zÀ-ÿ '-]+"
+                title="Saisissez un lieu de naissance valide."
+            >
+
+        </div>
+
+        <div class="champ">
+
+            <label for="pro-nationalite">
+                <span data-i18n="register_nationality">Nationalité</span>
+                <span>*</span>
+            </label>
+
+            <input
+                type="text"
+                id="pro-nationalite"
+                name="nationalite"
+                placeholder="Exemple : Togolaise"
+                data-i18n-placeholder="register_nationality_placeholder"
+                required
+            >
+
+        </div>
+
+        <div class="champ">
+
+            <label for="pro-pays">
+                <span data-i18n="register_country">Pays de résidence</span>
+                <span>*</span>
+            </label>
+
+            <select
+                id="pro-pays"
+                name="pays"
+                required
+            >
+                <option value="" data-i18n="register_countries_loading">
+                    Chargement des pays...
+                </option>
+            </select>
+
+        </div>
+
+        <div class="champ">
+
+            <label for="pro-sexe">
+                <span data-i18n="register_gender">Sexe</span>
+                <span>*</span>
+            </label>
+
+            <select
+                id="pro-sexe"
+                name="sexe"
+                required
+            >
+                <option value="" data-i18n="register_gender_placeholder">
+                    Sélectionnez votre sexe
+                </option>
+
+                <option value="Masculin" data-i18n="register_gender_male">Masculin</option>
+                <option value="Féminin" data-i18n="register_gender_female">Féminin</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+</div>
+                <!-- COORDONNÉES -->
+
+<div class="section-formulaire">
+
+    <h4>
+        <i class="fas fa-address-book"></i>
+        <span data-i18n="register_contact_details">Coordonnées</span>
+    </h4>
+
+    <div class="grille-champs">
+
+        <div class="champ">
+
+            <label for="pro-telephone">
+                <span data-i18n="register_phone">Téléphone</span>
+                <span>*</span>
+            </label>
+
+            <div class="telephone-groupe">
+
+                <select
+                    id="pro-indicatif"
+                    name="indicatif"
+                    required
+                >
+                    <option value="+228" selected data-i18n="register_country_togo">Togo (+228)</option>
+                    <option value="+229" data-i18n="register_country_benin">Bénin (+229)</option>
+                    <option value="+233" data-i18n="register_country_ghana">Ghana (+233)</option>
+                    <option value="+225" data-i18n="register_country_ivory_coast">Côte d'Ivoire (+225)</option>
+                    <option value="+226" data-i18n="register_country_burkina">Burkina Faso (+226)</option>
+                    <option value="+221" data-i18n="register_country_senegal">Sénégal (+221)</option>
+                    <option value="+223" data-i18n="register_country_mali">Mali (+223)</option>
+                    <option value="+224" data-i18n="register_country_guinea">Guinée (+224)</option>
+                    <option value="+234" data-i18n="register_country_nigeria">Nigeria (+234)</option>
+                    <option value="+237" data-i18n="register_country_cameroon">Cameroun (+237)</option>
+                    <option value="+33" data-i18n="register_country_france">France (+33)</option>
+                    <option value="+32" data-i18n="register_country_belgium">Belgique (+32)</option>
+                    <option value="+41" data-i18n="register_country_switzerland">Suisse (+41)</option>
+                    <option value="+1" data-i18n="register_country_usa_canada">États-Unis / Canada (+1)</option>
+                    <option value="+212" data-i18n="register_country_morocco">Maroc (+212)</option>
+                    <option value="+213" data-i18n="register_country_algeria">Algérie (+213)</option>
+                    <option value="+216" data-i18n="register_country_tunisia">Tunisie (+216)</option>
+                </select>
+
+                <input
+                    type="tel"
+                    id="pro-telephone"
+                    name="telephone"
+                    required
+                    minlength="8"
+                    maxlength="15"
+                    pattern="[0-9 ]{8,15}"
+                    placeholder="Ex. : 90000000"
+                    data-i18n-placeholder="register_phone_placeholder"
+                    title="Saisissez votre numéro sans l'indicatif international."
+                >
+
+            </div>
+
+        </div>
+
+        <div class="champ">
+
+            <label for="pro-email">
+                <span data-i18n="register_email">Adresse e-mail</span>
+                <span>*</span>
+            </label>
+
+            <input
+                type="email"
+                id="pro-email"
+                name="email"
+                required
+                maxlength="100"
+                title="Veuillez saisir une adresse e-mail valide."
+            >
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PARCOURS ACADÉMIQUE -->
+
+<div class="section-formulaire">
+
+    <h4>
+        <i class="fas fa-school"></i>
+        <span data-i18n="register_academic_background">Parcours académique</span>
+    </h4>
+
+    <div class="grille-champs">
+
+        <div class="champ">
+
+            <label for="niveau-etudes">
+                <span data-i18n="register_current_education">Niveau d'études actuel</span>
+                <span>*</span>
+            </label>
+
+            <select
+                id="niveau-etudes"
+                name="niveauEtudes"
+                required
+            >
+                <option value="" data-i18n="register_education_placeholder">Sélectionnez votre niveau</option>
+                <option value="BEPC">BEPC</option>
+                <option value="BAC 1">BAC 1</option>
+                <option value="BAC 2">BAC 2</option>
+                <option value="BTS">BTS</option>
+                <option value="Licence" data-i18n="register_education_bachelor">Licence</option>
+                <option value="Master">Master</option>
+                <option value="Autre" data-i18n="register_education_other">Autre</option>
+            </select>
+
+        </div>
+
+        <div class="champ">
+
+            <label for="dernier-etablissement">
+                <span data-i18n="register_last_school">Dernier établissement fréquenté</span>
+                <span>*</span>
+            </label>
+
+            <input
+                type="text"
+                id="dernier-etablissement"
+                name="dernierEtablissement"
+                required
+                minlength="2"
+                maxlength="150"
+                title="Veuillez saisir le nom de votre dernier établissement."
+            >
+
+        </div>
+
+        <div class="champ">
+
+            <label for="dernier-diplome" data-i18n="register_last_diploma">
+                Dernier diplôme obtenu
+            </label>
+
+            <input
+                type="text"
+                id="dernier-diplome"
+                name="dernierDiplome"
+                placeholder="Exemple : BAC II"
+                data-i18n-placeholder="register_diploma_placeholder"
+            >
+
+        </div>
+
+        <div class="champ">
+
+            <label for="annee-diplome" data-i18n="register_diploma_year">
+                Année d'obtention du diplôme
+            </label>
+
+            <input
+                type="number"
+                id="annee-diplome"
+                name="anneeDiplome"
+                min="1950"
+                max="2026"
+                step="1"
+                placeholder="Ex. : 2024"
+                data-i18n-placeholder="register_year_placeholder"
+                title="Saisissez une année comprise entre 1950 et l'année actuelle."
+            >
+
+        </div>
+
+    </div>
+
+</div>
+               <!-- NAVIGATION -->
+
+<div class="navigation-formulaire">
+
+    <button
+        type="button"
+        class="bouton-secondaire"
+        id="retour-choix-pro"
+    >
+        <i class="fas fa-arrow-left"></i>
+        <span data-i18n="register_change_type">Changer de type</span>
+    </button>
+
+    <button type="submit" class="bouton-principal">
+        <span data-i18n="register_submit_application">Envoyer ma demande</span>
+        <i class="fas fa-arrow-right"></i>
+    </button>
+
+</div>
+
+</form>
+
+
+<!-- =====================================
+     FORMULAIRE LINGUISTIQUE
+====================================== -->
+
+<form id="formulaire-linguistique" hidden>
+
+    <input
+        type="hidden"
+        name="typeInscription"
+        value="linguistique"
+    >
+
+    <div class="separateur-formulaire"></div>
+
+    <div class="titre-etape">
+
+        <span class="numero-section">01</span>
+
+        <div>
+            <h3 data-i18n="register_group_stay_title">
+                Demande de séjour pour un groupe
+            </h3>
+
+            <p data-i18n="register_group_stay_description">
+                Ce formulaire est rempli par l'encadreur
+                ou le responsable du groupe d'étudiants.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- FORMATION LINGUISTIQUE -->
+
+    <div class="section-formulaire">
+
+        <h4>
+            <i class="fas fa-book-open"></i>
+            <span data-i18n="register_language_program">Formation souhaitée</span>
+        </h4>
+
+        <div class="grille-champs">
+
+            <div class="champ champ-complet">
+
+                <label for="formation-linguistique">
+                    <span data-i18n="register_choose_language_program">Choisissez le programme linguistique</span>
+                    <span>*</span>
+                </label>
+
+                <select
+                    id="formation-linguistique"
+                    name="formation"
+                    required
+                >
+                    <option value="" data-i18n="register_language_program_placeholder">Sélectionnez un programme</option>
+                    <option value="Cours de français" data-i18n="register_french_courses">Cours de français</option>
+                    <option value="Programme d'immersion francophone" data-i18n="register_french_immersion">Programme d'immersion francophone</option>
+                    <option value="Cours d'anglais" data-i18n="register_english_courses">Cours d'anglais</option>
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFORMATIONS DE L'ENCADREUR -->
+
+    <div class="section-formulaire">
+
+        <h4>
+            <i class="fas fa-user-tie"></i>
+            <span data-i18n="register_supervisor_info">Informations de l'encadreur</span>
+        </h4>
+
+        <div class="grille-champs">
+
+            <div class="champ">
+
+                <label for="encadrant-nom">
+                    <span data-i18n="register_supervisor_last_name">Nom</span>
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="encadrant-nom"
+                    name="encadrantNom"
+                    placeholder="Nom de l'encadreur"
+                    data-i18n-placeholder="register_supervisor_name_placeholder"
+                    required
+                    minlength="2"
+                    maxlength="50"
+                    pattern="[\p{L}]+(?:[\s'-][\p{L}]+)*"
+                    title="Le nom doit contenir uniquement des lettres, espaces, apostrophes ou traits d'union."
+                >
+
+            </div>
+
+            <div class="champ">
+
+                <label for="encadrant-prenom">
+                    <span data-i18n="register_supervisor_first_name">Prénom(s)</span>
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="encadrant-prenom"
+                    name="encadrantPrenom"
+                    placeholder="Prénom(s) de l'encadreur"
+                    data-i18n-placeholder="register_supervisor_first_name_placeholder"
+                    required
+                    minlength="2"
+                    maxlength="80"
+                    pattern="[\p{L}]+(?:[\s'-][\p{L}]+)*"
+                    title="Les prénoms doivent contenir uniquement des lettres, espaces, apostrophes ou traits d'union."
+                >
+
+            </div>
+
+
+            <!-- E-MAIL DE L'ENCADREUR -->
+
+            <div class="champ champ-complet">
+
+                <label for="encadrant-email">
+                    <span data-i18n="register_supervisor_email">Adresse e-mail de l'encadreur</span>
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="email"
+                    id="encadrant-email"
+                    name="encadrantEmail"
+                    placeholder="Exemple : encadreur@gmail.com"
+                    data-i18n-placeholder="register_supervisor_email_placeholder"
+                    autocomplete="email"
+                    maxlength="100"
+                    required
+                    pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                    title="Saisissez une adresse e-mail valide, par exemple : encadreur@gmail.com. Les espaces ne sont pas autorisés."
+                    oninput="this.value = this.value.replace(/\s/g, '')"
+                >
+
+                <small data-i18n="register_supervisor_email_help">
+                    Adresse obligatoire. Exemple : encadreur@gmail.com.
+                    Les espaces ne sont pas autorisés (100 caractères maximum).
+                </small>
+
+            </div>
+
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMATIONS SUR LE GROUPE -->
+
+<div class="section-formulaire">
+
+    <h4>
+        <i class="fas fa-users"></i>
+        <span data-i18n="register_group_info">Informations sur le groupe</span>
+    </h4>
+
+    <div class="grille-champs">
+
+        <div class="champ champ-complet">
+
+            <label for="etablissement">
+                <span data-i18n="register_origin_institution">Établissement d'origine</span>
+                <span>*</span>
+            </label>
+
+            <input
+                type="text"
+                id="etablissement"
+                name="etablissement"
+                placeholder="Nom de l'établissement"
+                data-i18n-placeholder="register_institution_placeholder"
+                minlength="2"
+                maxlength="150"
+                required
+            >
+
+        </div>
+
+        <div class="champ">
+
+            <label for="pays-origine">
+                <span data-i18n="register_students_origin_country">Pays d'origine des étudiants</span>
+                <span>*</span>
+            </label>
+
+            <select
+                id="pays-origine"
+                name="paysOrigine"
+                required
+            >
+                <option value="" data-i18n="register_origin_country_placeholder">
+                    -- Choisir le pays d'origine --
+                </option>
+            </select>
+
+        </div>
+
+        <div class="champ">
+
+            <label for="effectif-etudiants">
+                <span data-i18n="register_student_count">Nombre d'étudiants</span>
+                <span>*</span>
+            </label>
+
+            <input
+                type="number"
+                id="effectif-etudiants"
+                name="effectifEtudiants"
+                min="1"
+                step="1"
+                placeholder="Effectif total"
+                data-i18n-placeholder="register_student_count_placeholder"
+                required
+            >
+
+        </div>
+
+        <div class="champ">
+
+            <label for="date-arrivee">
+                <span data-i18n="register_arrival_date">Date d'arrivée</span>
+                <span>*</span>
+            </label>
+
+            <input
+                type="date"
+                id="date-arrivee"
+                name="dateArrivee"
+                required
+            >
+
+        </div>
+
+        <div class="champ">
+
+            <label for="date-depart">
+                <span data-i18n="register_departure_date">Date de départ</span>
+                <span>*</span>
+            </label>
+
+            <input
+                type="date"
+                id="date-depart"
+                name="dateDepart"
+                required
+            >
+
+        </div>
+
+        <div class="champ champ-complet">
+
+            <label for="duree-sejour" data-i18n="register_stay_duration">
+                Durée du séjour
+            </label>
+
+            <input
+                type="text"
+                id="duree-sejour"
+                name="dureeSejour"
+                placeholder="Calculée automatiquement à partir des dates"
+                data-i18n-placeholder="register_stay_duration_placeholder"
+                readonly
+            >
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- HÉBERGEMENT DES ÉTUDIANTS -->
+
+<div class="section-formulaire">
+
+    <h4>
+        <i class="fas fa-bed"></i>
+        <span data-i18n="register_student_accommodation">Hébergement des étudiants</span>
+    </h4>
+
+    <div class="grille-champs">
+
+        <div class="champ champ-complet">
+
+            <label for="hebergement">
+                <span data-i18n="register_accommodation_option">Solution d'hébergement souhaitée</span>
+                <span>*</span>
+            </label>
+
+            <select
+                id="hebergement"
+                name="hebergement"
+                required
+            >
+                <option value="" data-i18n="register_accommodation_placeholder">
+                    Sélectionnez une option
+                </option>
+
+                <option value="Hébergement au Village du Bénin" data-i18n="register_accommodation_village">
+                    Hébergement au Village du Bénin
+                </option>
+
+                <option value="Hôtel" data-i18n="register_accommodation_hotel">
+                    Hôtel
+                </option>
+
+                <option value="Hébergement personnel" data-i18n="register_accommodation_personal">
+                    Hébergement personnel
+                </option>
+
+                <option value="Autre" data-i18n="register_accommodation_other">
+                    Autre
+                </option>
+            </select>
+
+        </div>
+
+        <div class="champ champ-complet">
+
+            <label for="details-hebergement" data-i18n="register_accommodation_details">
+                Précisions sur l'hébergement
+            </label>
+
+            <textarea
+                id="details-hebergement"
+                name="detailsHebergement"
+                rows="3"
+                placeholder="Ajoutez des précisions si nécessaire..."
+                data-i18n-placeholder="register_accommodation_details_placeholder"
+            ></textarea>
+
+        </div>
+
+    </div>
+
+</div>
+               <!-- NAVIGATION -->
+
+<div class="navigation-formulaire">
+
+    <button
+        type="button"
+        class="bouton-secondaire"
+        id="retour-choix-linguistique"
+    >
+        <i class="fas fa-arrow-left"></i>
+        <span data-i18n="register_change_type">Changer de type</span>
+    </button>
+
+    <button type="submit" class="bouton-principal">
+        <span data-i18n="register_submit_language_application">Envoyer la demande</span>
+        <i class="fas fa-arrow-right"></i>
+    </button>
+
+</div>
+
+</form>
+
+
+<!-- ==========================================
+     RÉCAPITULATIF AVANT CONFIRMATION
+========================================== -->
+
+<section id="zone-recapitulatif" hidden>
+
+    <div class="carte-inscription">
+
+        <h2 data-i18n="register_review_title">
+            Vérification de votre demande
+        </h2>
+
+        <p data-i18n="register_review_description">
+            Veuillez vérifier attentivement les informations
+            avant de confirmer l'envoi.
+        </p>
+
+        <div id="contenu-recapitulatif"></div>
+
+        <div class="actions-recapitulatif">
+
+            <button
+                type="button"
+                id="modifier-informations"
+                data-i18n="register_edit_information"
+            >
+                Modifier mes informations
+            </button>
+
+            <button
+                type="button"
+                id="confirmer-envoi"
+                data-i18n="register_confirm_submit"
+            >
+                Confirmer et soumettre
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+</section>
+
+
+<!-- AIDE -->
+
+<div class="aide-inscription">
+
+    <i class="fas fa-circle-info"></i>
+
+    <p>
+        <span data-i18n="register_help_text">
+            Pour toute information complémentaire concernant les inscriptions,
+            veuillez contacter l'administration du Village du Bénin :
+        </span>
+        <strong>cirelvb@gmail.com</strong>
+    </p>
+
+</div>
+
+</main>
+
+
+<!-- PIED DE PAGE -->
+
+<footer class="pied-inscription">
+
+    <p>
+        <span data-i18n="register_footer_copyright">
+            © 2026 Village du Bénin – Université de Lomé.
+            Tous droits réservés.
+        </span>
+    </p>
+
+</footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="/frontend/js/translations.js"></script>
+    <script src="/frontend/js/inscription.js"></script>
+
+</body>
+
+</html>

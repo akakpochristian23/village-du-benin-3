@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestion des dossiers d'inscription du Village du Bénin.">
+
+    <title>Gestion des inscriptions | Village du Bénin</title>
+
+    <link rel="stylesheet" href="/frontend/styles/gestion-inscriptions.css">
+    <script src="/frontend/js/gestion-inscriptions.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- MENU MOBILE -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox">
+
+        <label for="menu-toggle" class="mobile-menu-button" aria-label="Ouvrir le menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <label for="menu-toggle" class="sidebar-overlay" aria-label="Fermer le menu"></label>
+
+        <!-- MENU LATÉRAL -->
+        <aside class="sidebar">
+
+            <a href="index.html" class="logo">
+                <img src="/frontend/image/logo.jpeg" alt="Logo officiel du Village du Bénin">
+                <span>Village du Bénin</span>
+            </a>
+
+            <div class="sidebar-label">MENU PRINCIPAL</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-link">
+                    ▦ Tableau de bord
+                </a>
+
+                <a href="gestion-inscriptions.html" class="nav-link active">
+                    ▤ Inscriptions
+                </a>
+
+                <a href="annees-academiques.html" class="nav-link">
+                    ▣ Années académiques
+                </a>
+
+                <a href="gestion-etudiants.html" class="nav-link">
+                    ♙ Étudiants
+                </a>
+
+                <a href="parametres.html" class="nav-link">
+                    ⚙ Paramètres
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-info">
+                    <div class="admin-avatar">A</div>
+
+                    <div>
+                        <strong id="admin-name">Administrateur</strong>
+                        <small id="admin-role">Administration</small>
+                    </div>
+                </div>
+
+                <button id="logout-button" class="logout-button">
+                    Déconnexion
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- EN-TÊTE -->
+            <header class="topbar">
+                <div>
+                    <span class="topbar-label">ESPACE DE GESTION</span>
+                    <h1>Gestion des inscriptions</h1>
+                </div>
+            </header>
+
+            <!-- INTRODUCTION -->
+            <section class="page-intro">
+
+                <span class="section-label">SUIVI ADMINISTRATIF</span>
+
+                <h2>Les dossiers de candidature</h2>
+
+                <p>
+                    Consultez et gérez les demandes d'inscription
+                    et les demandes de séjours linguistiques reçues
+                    par le Village du Bénin.
+                </p>
+
+            </section>
+
+            <!-- INSCRIPTIONS PROFESSIONNELLES -->
+            <section class="inscriptions-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Inscriptions professionnelles</h2>
+
+                        <p>
+                            Consultez les candidatures individuelles
+                            aux formations professionnelles.
+                        </p>
+                    </div>
+
+                    <button id="refresh-button" class="refresh-button">
+                        Actualiser
+                    </button>
+
+                </div>
+
+                <!-- RECHERCHE ET FILTRE -->
+                <div class="filters">
+
+                    <input
+                        type="search"
+                        id="recherche-inscription"
+                        placeholder="Rechercher un étudiant..."
+                    >
+
+                    <select id="filtre-statut">
+                        <option value="">Tous les statuts</option>
+                        <option value="En attente">En attente</option>
+                        <option value="Validée">Validée</option>
+                        <option value="Rejetée">Rejetée</option>
+                    </select>
+
+                </div>
+
+                <!-- TABLEAU DES INSCRIPTIONS -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Étudiant</th>
+                                <th>Programme</th>
+                                <th>Année académique</th>
+                                <th>Date de demande</th>
+                                <th>Statut</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inscriptions-table">
+                            <tr>
+                                <td colspan="6">
+                                    Chargement des inscriptions...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="nombre-inscriptions" class="table-footer">
+                    Chargement...
+                </p>
+
+            </section>
+
+            <!-- DEMANDES DE SÉJOURS LINGUISTIQUES -->
+            <section class="inscriptions-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Demandes de séjours linguistiques</h2>
+
+                        <p>
+                            Consultez les demandes de groupes
+                            présentées par leurs encadreurs.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- RECHERCHE ET FILTRE -->
+                <div class="filters">
+
+                    <input
+                        type="search"
+                        id="recherche-sejour"
+                        placeholder="Rechercher un encadreur ou un pays..."
+                    >
+
+                    <select id="filtre-statut-sejour">
+                        <option value="">Tous les statuts</option>
+                        <option value="En attente">En attente</option>
+                        <option value="Validée">Validée</option>
+                        <option value="Rejetée">Rejetée</option>
+                    </select>
+
+                </div>
+
+                <!-- TABLEAU DES SÉJOURS -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Encadreur</th>
+                                <th>Programme</th>
+                                <th>Pays d'origine</th>
+                                <th>Effectif</th>
+                                <th>Dates du séjour</th>
+                                <th>Statut</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="sejours-table">
+                            <tr>
+                                <td colspan="7">
+                                    Chargement des demandes...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="nombre-sejours" class="table-footer">
+                    Chargement...
+                </p>
+
+            </section>
+
+            <!-- PIED DE PAGE -->
+            <footer class="dashboard-footer">
+
+                © <span id="current-year"></span>
+                Village du Bénin · Université de Lomé
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

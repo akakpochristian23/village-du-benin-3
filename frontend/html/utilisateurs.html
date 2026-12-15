@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestion des utilisateurs | Village du Bénin</title>
+
+    <link rel="stylesheet" href="/frontend/styles/dashboard.css">
+    <link rel="stylesheet" href="/frontend/styles/utilisateurs.css">
+
+    <script src="/frontend/js/utilisateurs.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- MENU MOBILE -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox">
+
+        <label for="menu-toggle" class="mobile-menu-button"
+            aria-label="Ouvrir le menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <label for="menu-toggle" class="sidebar-overlay"
+            aria-label="Fermer le menu"></label>
+
+        <!-- MENU LATÉRAL -->
+        <aside class="sidebar">
+
+            <a href="index.html" class="logo">
+                <img src="/frontend/image/logo.jpeg"
+                    alt="Logo officiel du Village du Bénin">
+                <span>Village du Bénin</span>
+            </a>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-link">
+                    ▦ Tableau de bord
+                </a>
+
+                <a href="gestion-inscriptions.html" class="nav-link">
+                    ▤ Inscriptions
+                </a>
+
+                <a href="annees-academiques.html" class="nav-link">
+                    ▣ Années académiques
+                </a>
+
+                <a href="utilisateurs.html" class="nav-link active">
+                    ♙ Utilisateurs
+                </a>
+
+                <a href="#etudiants" class="nav-link">
+                    ♧ Étudiants
+                </a>
+
+                <a href="#parametres" class="nav-link">
+                    ⚙ Paramètres
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-info">
+                    <div class="admin-avatar">A</div>
+
+                    <div>
+                        <strong id="admin-name">Administrateur</strong>
+                        <small id="admin-role">Administration</small>
+                    </div>
+                </div>
+
+                <button type="button" id="logout-button"
+                    class="logout-button">
+                    Déconnexion
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>Gestion des utilisateurs</h1>
+                    <p>Administration des comptes et des accès à la plateforme</p>
+                </div>
+
+                <div class="topbar-user">
+                    <span class="admin-avatar">A</span>
+                </div>
+
+            </header>
+
+            <!-- PRÉSENTATION -->
+            <section class="users-welcome">
+
+                <div>
+                    <h2>Comptes utilisateurs</h2>
+
+                    <p>
+                        Gérez les administrateurs et les agents autorisés
+                        à accéder à la plateforme du Village du Bénin.
+                    </p>
+                </div>
+
+                <button type="button" id="add-user-button"
+                    class="btn-primary">
+                    + Ajouter un utilisateur
+                </button>
+
+            </section>
+
+            <!-- STATISTIQUES -->
+            <section class="users-stats">
+
+                <article class="user-stat-card">
+                    <span>Total des utilisateurs</span>
+                    <strong id="total-users">0</strong>
+                </article>
+
+                <article class="user-stat-card">
+                    <span>Comptes actifs</span>
+                    <strong id="active-users">0</strong>
+                </article>
+
+                <article class="user-stat-card">
+                    <span>Comptes désactivés</span>
+                    <strong id="inactive-users">0</strong>
+                </article>
+
+            </section>
+
+            <!-- LISTE DES UTILISATEURS -->
+            <section class="users-section">
+
+                <div class="users-section-header">
+
+                    <div>
+                        <h2>Liste des utilisateurs</h2>
+                        <p>Consultez et gérez les comptes enregistrés.</p>
+                    </div>
+
+                    <button type="button" id="refresh-users"
+                        class="btn-secondary">
+                        Actualiser
+                    </button>
+
+                </div>
+
+                <!-- RECHERCHE ET FILTRES -->
+                <div class="users-filters">
+
+                    <input
+                        type="search"
+                        id="search-user"
+                        placeholder="Rechercher par nom ou adresse e-mail..."
+                    >
+
+                    <select id="filter-role">
+                        <option value="tous">Tous les rôles</option>
+                        <option value="admin">Administrateurs</option>
+                        <option value="agent">Agents</option>
+                    </select>
+
+                    <select id="filter-status">
+                        <option value="tous">Tous les statuts</option>
+                        <option value="actif">Actifs</option>
+                        <option value="inactif">Désactivés</option>
+                    </select>
+
+                </div>
+
+                <!-- TABLEAU -->
+                <div class="users-table-container">
+
+                    <table class="users-table">
+
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Adresse e-mail</th>
+                                <th>Rôle</th>
+                                <th>Statut</th>
+                                <th>Date de création</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="users-table-body">
+
+                            <tr>
+                                <td colspan="6">
+                                    Chargement des utilisateurs...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="users-message" class="users-message"></p>
+
+            </section>
+
+            <!-- FENÊTRE D'AJOUT / MODIFICATION -->
+            <div id="user-modal" class="user-modal"
+                aria-hidden="true">
+
+                <div class="user-modal-content">
+
+                    <div class="user-modal-header">
+
+                        <div>
+                            <h2 id="modal-title">Ajouter un utilisateur</h2>
+                            <p>Renseignez les informations du compte.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="close-user-modal"
+                            class="close-modal"
+                            aria-label="Fermer">
+                            &times;
+                        </button>
+
+                    </div>
+
+                    <form id="user-form">
+
+                        <input type="hidden" id="user-id">
+
+                        <div class="form-group">
+                            <label for="user-name">Nom et prénom</label>
+
+                            <input
+                                type="text"
+                                id="user-name"
+                                placeholder="Exemple : Jean Dupont"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="user-email">Adresse e-mail</label>
+
+                            <input
+                                type="email"
+                                id="user-email"
+                                placeholder="exemple@villagedubenin.tg"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="user-password">Mot de passe</label>
+
+                            <input
+                                type="password"
+                                id="user-password"
+                                placeholder="Minimum 8 caractères"
+                            >
+
+                            <small id="password-help">
+                                Obligatoire pour la création. Laissez vide
+                                pour conserver le mot de passe lors
+                                d'une modification.
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="user-role">Rôle</label>
+
+                            <select id="user-role" required>
+                                <option value="agent">Agent</option>
+                                <option value="admin">Administrateur</option>
+                            </select>
+                        </div>
+
+                        <div class="user-form-actions">
+
+                            <button
+                                type="button"
+                                id="cancel-user-form"
+                                class="btn-secondary">
+                                Annuler
+                            </button>
+
+                            <button type="submit" id="save-user-button"
+                                class="btn-primary">
+                                Enregistrer
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- PIED DE PAGE -->
+            <footer class="dashboard-footer">
+                <p>
+                    © <span id="current-year"></span>
+                    Village du Bénin - Université de Lomé
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

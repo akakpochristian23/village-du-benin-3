@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestion des années académiques du Village du Bénin.">
+
+    <title>Années académiques | Village du Bénin</title>
+
+    <link rel="stylesheet" href="/frontend/styles/annees-academiques.css">
+    <script src="/frontend/js/annees-academiques.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- MENU MOBILE -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox">
+
+    <label for="menu-toggle" class="mobile-menu-button" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
+
+    <label for="menu-toggle" class="sidebar-overlay" aria-label="Fermer le menu"></label>
+
+    <!-- BARRE LATERALE -->
+    <aside class="sidebar">
+
+        <a href="index.html" class="logo">
+            <img src="/frontend/image/logo.jpeg" alt="Logo officiel du Village du Bénin">
+            <span>Village du Bénin</span>
+        </a>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                ▦ Tableau de bord
+            </a>
+
+            <a href="gestion-inscriptions.html" class="nav-link">
+                ▤ Inscriptions
+            </a>
+
+            <a href="annees-academiques.html" class="nav-link active">
+                ▣ Années académiques
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-info">
+
+                <div class="admin-avatar">A</div>
+
+                <div>
+                    <strong id="admin-name">Administrateur</strong>
+                    <small id="admin-role">Administration</small>
+                </div>
+
+            </div>
+
+            <button type="button" id="logout-button" class="logout-button">
+                Déconnexion
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <span class="topbar-label">ESPACE ADMINISTRATIF</span>
+                <h1>Années académiques</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-indicator"></span>
+                <span>Session active</span>
+            </div>
+
+        </header>
+
+        <!-- PRESENTATION -->
+        <section class="welcome-section">
+
+            <div>
+                <span class="welcome-tag">GESTION ACADÉMIQUE</span>
+
+                <h2>Gestion des années académiques</h2>
+
+                <p>
+                    Créez, consultez et activez les années académiques
+                    pour organiser les inscriptions et les demandes de séjour.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- ANNEE ACTIVE -->
+        <section class="active-year-section">
+
+            <div class="active-year-card">
+
+                <div>
+                    <span class="section-label">ANNÉE ACADÉMIQUE EN COURS</span>
+
+                    <h2 id="active-year-label">Chargement...</h2>
+
+                    <p id="active-year-dates">
+                        Récupération des informations...
+                    </p>
+                </div>
+
+                <span class="active-badge" id="active-year-status">
+                    Vérification...
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- FORMULAIRE DE CREATION -->
+        <section class="form-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">NOUVELLE PÉRIODE</span>
+                    <h2>Ajouter une année académique</h2>
+                </div>
+
+            </div>
+
+            <form id="annee-form">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="libelle">Libellé de l'année</label>
+
+                        <input
+                            type="text"
+                            id="libelle"
+                            name="libelle"
+                            placeholder="Exemple : 2027-2028"
+                            pattern="[0-9]{4}-[0-9]{4}"
+                            maxlength="9"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date-debut">Date de début</label>
+
+                        <input
+                            type="date"
+                            id="date-debut"
+                            name="dateDebut"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date-fin">Date de fin</label>
+
+                        <input
+                            type="date"
+                            id="date-fin"
+                            name="dateFin"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Ajouter l'année académique
+                </button>
+
+                <p
+                    id="form-message"
+                    class="form-message"
+                    aria-live="polite">
+                </p>
+
+            </form>
+
+        </section>
+
+        <!-- HISTORIQUE DES ANNEES -->
+        <section class="years-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">ARCHIVES ACADÉMIQUES</span>
+                    <h2>Historique des années</h2>
+                </div>
+
+                <button
+                    type="button"
+                    id="refresh-button"
+                    class="refresh-button">
+                    Actualiser
+                </button>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Année académique</th>
+                            <th>Date de début</th>
+                            <th>Date de fin</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="annees-table">
+
+                        <tr>
+                            <td colspan="5">
+                                Chargement des années académiques...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- FENETRE MODALE DE MODIFICATION -->
+        <div
+            id="edit-modal"
+            class="modal-overlay"
+            hidden
+            aria-hidden="true">
+
+            <div
+                class="modal-content"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="edit-modal-title">
+
+                <div class="modal-header">
+
+                    <div>
+                        <span class="section-label">
+                            GESTION ACADÉMIQUE
+                        </span>
+
+                        <h2 id="edit-modal-title">
+                            Modifier une année
+                        </h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="close-edit-modal"
+                        class="modal-close"
+                        aria-label="Fermer">
+                        &times;
+                    </button>
+
+                </div>
+
+                <p class="modal-description">
+                    Modifiez les informations de cette année académique.
+                </p>
+
+                <form id="edit-annee-form">
+
+                    <input
+                        type="hidden"
+                        id="edit-annee-id">
+
+                    <div class="form-group">
+
+                        <label for="edit-libelle">
+                            Libellé de l'année
+                        </label>
+
+                        <input
+                            type="text"
+                            id="edit-libelle"
+                            name="libelle"
+                            pattern="[0-9]{4}-[0-9]{4}"
+                            maxlength="9"
+                            required>
+
+                        <small id="edit-libelle-help" class="field-help">
+                            Le libellé ne peut pas être modifié si des dossiers
+                            sont déjà associés à cette année.
+                        </small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="edit-date-debut">
+                            Date de début
+                        </label>
+
+                        <input
+                            type="date"
+                            id="edit-date-debut"
+                            name="dateDebut"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="edit-date-fin">
+                            Date de fin
+                        </label>
+
+                        <input
+                            type="date"
+                            id="edit-date-fin"
+                            name="dateFin"
+                            required>
+
+                    </div>
+
+                    <p
+                        id="edit-form-message"
+                        class="form-message"
+                        aria-live="polite">
+                    </p>
+
+                    <div class="modal-actions">
+
+                        <button
+                            type="button"
+                            id="cancel-edit-button"
+                            class="cancel-button">
+                            Annuler
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="save-edit-button"
+                            class="primary-button">
+                            Enregistrer les modifications
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- PIED DE PAGE -->
+        <footer class="dashboard-footer">
+            © <span id="current-year"></span>
+            Village du Bénin · Université de Lomé
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

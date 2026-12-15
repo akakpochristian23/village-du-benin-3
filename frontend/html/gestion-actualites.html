@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestion des actualités du Village du Bénin.">
+
+    <title>Gestion des actualités | Village du Bénin</title>
+
+    <link rel="stylesheet" href="/frontend/styles/gestion-actualites.css">
+    <script src="/frontend/js/gestion-actualites.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="logo">
+            <img src="/frontend/image/logo.jpeg" alt="Logo du Village du Bénin">
+            <span>Village du Bénin</span>
+        </a>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">▦ Tableau de bord</a>
+            <a href="gestion-inscriptions.html" class="nav-link">▤ Inscriptions</a>
+            <a href="annees-academiques.html" class="nav-link">▣ Années académiques</a>
+            <a href="utilisateurs.html" class="nav-link">♙ Utilisateurs</a>
+            <a href="gestion-etudiants.html" class="nav-link">♙ Étudiants</a>
+            <a href="gestion-actualites.html" class="nav-link active">▤ Gestion des actualités</a>
+            <a href="parametres.html" class="nav-link">⚙ Paramètres</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-info">
+                <div class="admin-avatar" id="admin-avatar">A</div>
+                <div>
+                    <strong id="admin-name">Administration</strong>
+                    <small id="admin-role">Espace de gestion</small>
+                </div>
+            </div>
+
+            <button id="logout-button" class="logout-button">
+                Déconnexion
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="topbar-label">ESPACE DE GESTION</span>
+                <h1>Gestion des actualités</h1>
+            </div>
+        </header>
+
+        <section class="page-intro">
+
+            <span class="section-label">COMMUNICATION INSTITUTIONNELLE</span>
+
+            <h2>Actualités du Village du Bénin</h2>
+
+            <p>
+                Créez, modifiez et gérez les publications destinées
+                aux visiteurs du site du Village du Bénin.
+            </p>
+
+        </section>
+
+        <section class="actualites-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Liste des actualités</h2>
+                    <p>Consultez et gérez toutes les publications.</p>
+                </div>
+
+                <div class="heading-actions">
+                    <button id="refresh-button" class="refresh-button">
+                        ↻ Actualiser
+                    </button>
+
+                    <button id="add-actualite-button" class="add-button">
+                        + Nouvelle actualité
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="filters">
+
+                <input
+                    type="search"
+                    id="search-actualite"
+                    placeholder="Rechercher une actualité..."
+                >
+
+                <select id="filter-publication">
+                    <option value="toutes">Toutes les publications</option>
+                    <option value="publie">Publiées</option>
+                    <option value="brouillon">Brouillons</option>
+                </select>
+
+                <select id="filter-categorie">
+                    <option value="toutes">Toutes les catégories</option>
+                </select>
+
+            </div>
+
+            <div id="message-container" class="message-container"></div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Titre</th>
+                            <th>Catégorie</th>
+                            <th>Auteur</th>
+                            <th>Date</th>
+                            <th>Publication</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="actualites-table">
+
+                        <tr>
+                            <td colspan="7" class="loading-cell">
+                                Chargement des actualités...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+                <span id="actualites-count">0 actualité</span>
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            © <span id="current-year"></span> Village du Bénin · Université de Lomé
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- FENÊTRE DE CRÉATION / MODIFICATION -->
+
+<div class="modal" id="actualite-modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <span class="section-label">PUBLICATION</span>
+                <h2 id="modal-title">Nouvelle actualité</h2>
+            </div>
+
+            <button type="button" class="modal-close" id="close-modal">
+                ×
+            </button>
+        </div>
+
+        <form id="actualite-form">
+
+            <input type="hidden" id="actualite-id">
+
+            <div class="form-group">
+                <label for="titre">Titre de l'actualité *</label>
+                <input type="text" id="titre" maxlength="200" required
+                       placeholder="Saisissez le titre">
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="categorie">Catégorie *</label>
+                    <input type="text" id="categorie" required
+                           value="Actualité" maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="auteur">Auteur *</label>
+                    <input type="text" id="auteur" required
+                           value="Administration du Village du Bénin"
+                           maxlength="100">
+                </div>
+
+            </div>
+
+            <!-- SÉLECTION DE L'IMAGE DEPUIS L'ORDINATEUR -->
+
+            <div class="form-group">
+                <label for="image">Image de l'actualité</label>
+
+                <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                >
+
+                <small>
+                    Sélectionnez une image depuis votre ordinateur.
+                    Formats acceptés : JPG, PNG, WEBP et GIF.
+                    Taille maximale : 5 Mo.
+                </small>
+
+                <div id="image-preview-container" hidden>
+                    <img
+                        id="image-preview"
+                        alt="Aperçu de l'image de l'actualité"
+                        style="display:block; max-width:100%; max-height:220px; margin-top:12px; border-radius:10px; object-fit:cover;"
+                    >
+
+                    <button
+                        type="button"
+                        id="remove-image-button"
+                        style="margin-top:8px;"
+                    >
+                        Retirer l'image sélectionnée
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="contenu">Contenu de l'actualité *</label>
+                <textarea id="contenu" rows="8" required
+                          placeholder="Rédigez le contenu de l'actualité..."></textarea>
+            </div>
+
+            <label class="publication-option">
+                <input type="checkbox" id="publie">
+                <span>Publier immédiatement cette actualité</span>
+            </label>
+
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-button" id="cancel-modal">
+                    Annuler
+                </button>
+
+                <button type="submit" class="save-button" id="save-button">
+                    Enregistrer
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

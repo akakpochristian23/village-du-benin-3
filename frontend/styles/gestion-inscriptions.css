@@ -1,0 +1,1147 @@
+
+/* ==========================================
+   VILLAGE DU BENIN
+   GESTION DES INSCRIPTIONS
+   VERSION RESPONSIVE
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --vert-principal: #17633e;
+    --vert-fonce: #10452e;
+    --vert-clair: #e8f3ec;
+    --vert-hover: #1b5e3b;
+
+    --creme: #f7f4ea;
+    --blanc: #ffffff;
+
+    --texte: #26352d;
+    --texte-secondaire: #718078;
+
+    --bordure: #e4eae5;
+
+    --orange: #b7791f;
+    --orange-fond: #fff4d8;
+
+    --rouge: #c0392b;
+    --rouge-fond: #fdecea;
+
+    --ombre: 0 8px 30px rgba(22, 67, 43, 0.07);
+}
+
+/* ==========================================
+   RÉINITIALISATION
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--creme);
+    color: var(--texte);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   STRUCTURE PRINCIPALE
+========================================== */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.menu-toggle-checkbox,
+.mobile-menu-button,
+.sidebar-overlay {
+    display: none;
+}
+
+/* ==========================================
+   MENU LATÉRAL
+========================================== */
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+
+    background: var(--vert-fonce);
+    color: var(--blanc);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 18px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    z-index: 100;
+
+    overflow-y: auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+    color: var(--blanc);
+
+    font-size: 17px;
+    font-weight: 700;
+
+    margin-bottom: 48px;
+}
+
+.logo img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    margin: 0 12px 18px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+
+    padding: 13px 15px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.13);
+    color: var(--blanc);
+}
+
+.nav-link.active {
+    border-left: 3px solid #8bc9a2;
+}
+
+/* ==========================================
+   INFORMATIONS ADMINISTRATEUR
+========================================== */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.admin-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.admin-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #d9eddf;
+    color: var(--vert-fonce);
+
+    font-weight: 800;
+}
+
+.admin-info strong {
+    display: block;
+    font-size: 13px;
+}
+
+.admin-info small {
+    display: block;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 3px;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+
+    background: transparent;
+    color: var(--blanc);
+
+    cursor: pointer;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.logout-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================
+   CONTENU PRINCIPAL
+========================================== */
+
+.main-content {
+    width: calc(100% - 260px);
+    margin-left: 260px;
+
+    padding: 35px 45px;
+
+    min-width: 0;
+}
+
+/* ==========================================
+   BARRE SUPÉRIEURE
+========================================== */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.topbar-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    color: var(--vert-principal);
+}
+
+.topbar h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--vert-fonce);
+    margin-top: 7px;
+}
+
+/* ==========================================
+   INTRODUCTION
+========================================== */
+
+.page-intro {
+    margin: 38px 0;
+}
+
+.section-label {
+    display: inline-block;
+
+    color: var(--vert-principal);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+}
+
+.page-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: var(--vert-fonce);
+
+    margin-bottom: 10px;
+}
+
+.page-intro p {
+    font-size: 13px;
+    color: var(--texte-secondaire);
+    line-height: 1.7;
+}
+
+/* ==========================================
+   SECTIONS DES TABLEAUX
+========================================== */
+
+.inscriptions-section {
+    width: 100%;
+    min-width: 0;
+
+    background: var(--blanc);
+
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+
+    padding: 27px;
+
+    margin-bottom: 30px;
+
+    box-shadow: var(--ombre);
+
+    animation: apparition 0.5s ease both;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   TITRES DES SECTIONS
+========================================== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--vert-fonce);
+
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: var(--texte-secondaire);
+    line-height: 1.6;
+}
+
+/* ==========================================
+   BOUTON ACTUALISER
+========================================== */
+
+.refresh-button {
+    padding: 11px 18px;
+
+    background: var(--vert-principal);
+    color: var(--blanc);
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.refresh-button:hover {
+    background: var(--vert-hover);
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   RECHERCHE ET FILTRES
+========================================== */
+
+.filters {
+    display: flex;
+    gap: 12px;
+
+    margin-bottom: 22px;
+
+    width: 100%;
+}
+
+.filters input,
+.filters select {
+    height: 44px;
+
+    padding: 0 14px;
+
+    border: 1px solid var(--bordure);
+    border-radius: 9px;
+
+    background: #fcfdfb;
+
+    color: var(--texte);
+
+    font-size: 12px;
+
+    outline: none;
+
+    transition: 0.25s;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 0;
+}
+
+.filters select {
+    min-width: 165px;
+    cursor: pointer;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: var(--vert-principal);
+    box-shadow: 0 0 0 3px rgba(23, 99, 62, 0.09);
+}
+
+.filters input::placeholder {
+    color: #a0aaa3;
+}
+
+/* ==========================================
+   CONTENEUR DES TABLEAUX
+========================================== */
+
+.table-container {
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    border: 1px solid var(--bordure);
+    border-radius: 11px;
+}
+
+table {
+    width: 100%;
+    min-width: 720px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+}
+
+thead {
+    background: #f2f7f3;
+}
+
+th {
+    padding: 16px 15px;
+
+    color: var(--vert-fonce);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid var(--bordure);
+}
+
+td {
+    padding: 16px 15px;
+
+    color: var(--texte);
+
+    font-size: 12px;
+
+    border-bottom: 1px solid #edf1ed;
+}
+
+tbody tr {
+    transition: background 0.2s;
+}
+
+tbody tr:hover {
+    background: #f8fbf8;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================
+   BADGES DE STATUT
+========================================== */
+
+.statut-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 11px;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+.statut-badge.attente {
+    background: var(--orange-fond);
+    color: var(--orange);
+}
+
+.statut-badge.validee {
+    background: var(--vert-clair);
+    color: var(--vert-principal);
+}
+
+.statut-badge.rejetee {
+    background: var(--rouge-fond);
+    color: var(--rouge);
+}
+
+/* ==========================================
+   BOUTONS D'ACTION
+========================================== */
+
+.action-button {
+    padding: 8px 12px;
+
+    background: var(--vert-clair);
+    color: var(--vert-principal);
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.action-button:hover {
+    background: var(--vert-principal);
+    color: var(--blanc);
+}
+
+/* ESPACEMENT DES BOUTONS D'ACTION */
+
+#inscriptions-table td:last-child,
+#sejours-table td:last-child {
+    gap: 10px;
+}
+
+#inscriptions-table .bouton-rejeter,
+#sejours-table .bouton-rejeter {
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+/* ==========================================
+   PIED DE TABLEAU
+========================================== */
+
+.table-footer {
+    margin-top: 17px;
+
+    color: var(--texte-secondaire);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   PIED DE PAGE
+========================================== */
+
+.dashboard-footer {
+    margin-top: 40px;
+    padding: 22px 0;
+
+    border-top: 1px solid var(--bordure);
+
+    text-align: center;
+
+    color: var(--texte-secondaire);
+
+    font-size: 11px;
+}
+
+/* ==========================================
+   FENÊTRE DE CONSULTATION DES DOSSIERS
+========================================== */
+
+.modal-dossier {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(10, 35, 23, 0.65);
+    backdrop-filter: blur(5px);
+}
+
+.modal-dossier.active {
+    display: flex;
+}
+
+.modal-contenu {
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--blanc);
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    animation: ouvertureModal 0.3s ease;
+}
+
+@keyframes ouvertureModal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* EN-TÊTE DE LA FENÊTRE */
+
+.modal-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 23px 28px;
+
+    background: var(--vert-fonce);
+    color: var(--blanc);
+}
+
+.modal-entete h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.modal-fermer {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--blanc);
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.modal-fermer:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+/* CORPS DE LA FENÊTRE */
+
+.modal-corps {
+    padding: 25px 28px;
+    overflow-y: auto;
+}
+
+.detail-section-titre {
+    margin: 23px 0 12px;
+    padding-bottom: 10px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+
+    color: var(--vert-fonce);
+
+    border-bottom: 1px solid var(--bordure);
+}
+
+.detail-section-titre:first-child {
+    margin-top: 0;
+}
+
+.detail-ligne {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 20px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #f0f2ef;
+
+    font-size: 12px;
+}
+
+.detail-ligne strong {
+    min-width: 40%;
+
+    color: var(--texte-secondaire);
+    font-weight: 600;
+}
+
+.detail-ligne span {
+    color: var(--texte);
+    font-weight: 700;
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+/* BOUTONS DE VALIDATION ET DE REJET */
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 20px 28px;
+
+    background: #f8faf8;
+    border-top: 1px solid var(--bordure);
+}
+
+.bouton-valider,
+.bouton-rejeter {
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.bouton-valider {
+    background: var(--vert-principal);
+    color: var(--blanc);
+}
+
+.bouton-valider:hover {
+    background: var(--vert-hover);
+    transform: translateY(-2px);
+}
+
+.bouton-rejeter {
+    background: var(--rouge-fond);
+    color: var(--rouge);
+}
+
+.bouton-rejeter:hover {
+    background: var(--rouge);
+    color: var(--blanc);
+    transform: translateY(-2px);
+}
+
+.bouton-valider:disabled,
+.bouton-rejeter:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   RESPONSIVE TABLETTE
+========================================== */
+
+@media (max-width: 1000px) and (min-width: 701px) {
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .main-content {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+
+        padding: 30px 25px;
+    }
+
+    .inscriptions-section {
+        padding: 22px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .dashboard {
+        display: block;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* BOUTON MENU */
+
+    .menu-toggle-checkbox {
+        display: none;
+    }
+
+    .mobile-menu-button {
+        display: flex;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 300;
+
+        width: 43px;
+        height: 43px;
+
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+
+        background: var(--vert-fonce);
+        border-radius: 9px;
+
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .mobile-menu-button span {
+        display: block;
+        width: 21px;
+        height: 2px;
+        background: white;
+        border-radius: 3px;
+    }
+
+    /* MENU LATÉRAL COULISSANT */
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        width: 270px;
+        min-width: 270px;
+        height: 100vh;
+
+        padding: 25px 18px;
+
+        transform: translateX(-105%);
+        transition: transform 0.3s ease;
+
+        z-index: 250;
+        overflow-y: auto;
+    }
+
+    .menu-toggle-checkbox:checked ~ .sidebar {
+        transform: translateX(0);
+    }
+
+    /* FOND ASSOMBRI */
+
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+
+        background: rgba(0, 0, 0, 0.45);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        z-index: 200;
+        transition: 0.3s ease;
+    }
+
+    .menu-toggle-checkbox:checked ~ .sidebar-overlay {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    /* CONTENU PRINCIPAL */
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+
+        padding: 80px 15px 25px;
+
+        min-width: 0;
+    }
+
+    .topbar {
+        padding-bottom: 18px;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+    .page-intro {
+        margin: 25px 0;
+    }
+
+    .page-intro h2 {
+        font-size: 22px;
+    }
+
+    .page-intro p {
+        font-size: 12px;
+    }
+
+    /* SECTIONS */
+
+    .inscriptions-section {
+        padding: 17px 13px;
+        margin-bottom: 22px;
+        border-radius: 12px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .section-heading p {
+        font-size: 11px;
+    }
+
+    .refresh-button {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    /* RECHERCHE ET FILTRES */
+
+    .filters {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+    }
+
+    /* TABLEAUX DÉFILANTS */
+
+    .table-container {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        width: 100%;
+        min-width: 720px;
+    }
+
+    th,
+    td {
+        padding: 13px 12px;
+        font-size: 11px;
+    }
+
+    .table-footer {
+        font-size: 10px;
+    }
+
+    /* PIED DE PAGE */
+
+    .dashboard-footer {
+        margin-top: 25px;
+        font-size: 10px;
+    }
+
+    /* FENÊTRE DE CONSULTATION */
+
+    .modal-dossier {
+        padding: 10px;
+    }
+
+    .modal-contenu {
+        max-height: 95vh;
+        border-radius: 13px;
+    }
+
+    .modal-entete {
+        padding: 18px;
+    }
+
+    .modal-entete h2 {
+        font-size: 17px;
+    }
+
+    .modal-corps {
+        padding: 18px;
+    }
+
+    .detail-ligne {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .detail-ligne strong {
+        min-width: 0;
+    }
+
+    .detail-ligne span {
+        text-align: left;
+    }
+
+    .modal-actions {
+        padding: 15px;
+        flex-direction: column;
+    }
+
+    .bouton-valider,
+    .bouton-rejeter {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   PETITS TÉLÉPHONES
+========================================== */
+
+@media (max-width: 380px) {
+
+    .main-content {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .inscriptions-section {
+        padding: 13px 9px;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .page-intro h2 {
+        font-size: 20px;
+    }
+
+    .modal-dossier {
+        padding: 6px;
+    }
+
+    .modal-entete,
+    .modal-corps {
+        padding: 15px;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITÉ
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

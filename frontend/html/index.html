@@ -1,0 +1,1982 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Accueil | Village du Bénin - Université de Lomé</title>
+
+    <meta name="description" content="Découvrez le Village du Bénin à l'Université de Lomé : formations professionnelles, stages linguistiques, rentrée académique 2026-2027 et inscriptions.">
+
+    <meta name="theme-color" content="#0B3525">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/frontend/styles/styles.css">
+</head>
+
+<body>
+   
+
+<!-- =====================================
+     NAVIGATION
+===================================== -->
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+    <img src="/frontend/image/logo.jpeg" alt="Logo du Village du Bénin">
+
+    </a>
+
+    <button class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="navigation" aria-label="Navigation principale">
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#accueil" class="active" data-i18n="nav_home">Accueil</a></li>
+            <li><a href="histoire.html" data-i18n="nav_history">Histoire</a></li>
+            <li><a href="#atouts" data-i18n="nav_strengths">Nos atouts</a></li>
+            <li><a href="programmes.html" data-i18n="nav_programs">Programmes</a></li>
+            <li><a href="#stages" data-i18n="nav_internships">Stages</a></li>
+            <li><a href="actualites.html" data-i18n="nav_news">Actualités</a></li>
+            <li><a href="vie-etudiante.html" data-i18n="nav_student_life">Vie étudiante</a></li>
+            <li><a href="infrastructures.html" data-i18n="nav_infrastructure">Infrastructures</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+        
+    </nav>
+        <div class="language-switcher">
+           <button type="button" data-language="fr">FR</button>
+           <button type="button" data-language="en">EN</button>
+        </div>
+
+    <a href="inscription.html" class="btn-inscription">
+        <span data-i18n="nav_register">S'inscrire</span>
+        <span aria-hidden="true">↗</span>
+    </a>
+
+</header>
+
+
+<main>
+
+<!-- =====================================
+     1. HERO
+===================================== -->
+
+<section class="hero" id="accueil">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content reveal">
+
+        <span class="hero-label" data-i18n="hero_label">
+            UNIVERSITÉ DE LOMÉ · TOGO
+        </span>
+
+        <h1>
+            <span data-i18n="hero_title">Bienvenue au</span>
+            <span data-i18n="hero_name">Village du Bénin</span>
+        </h1>
+
+        <p data-i18n="hero_description">
+            Un espace d’apprentissage des langues,
+            de découverte culturelle et d’ouverture sur le monde.
+        </p>
+
+        
+<div class="hero-buttons">
+
+    <a href="programmes.html" class="btn-primary">
+        <span data-i18n="hero_button_programs">Découvrir nos formations</span>
+        <span aria-hidden="true">→</span>
+    </a>
+
+    <a href="/connexion.html" class="btn-outline">
+        <span data-i18n="hero_button_student">Espace administrateur</span>
+        <span aria-hidden="true">↗</span>
+    </a>
+
+</div>
+
+
+    </div>
+
+    <a href="#presentation" class="hero-scroll">
+        <span class="scroll-line"></span>
+        <span data-i18n="hero_scroll">Découvrir</span>
+    </a>
+
+    <div class="hero-location">
+        <span></span>
+        LOMÉ, TOGO
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     2. RENTRÉE ACADÉMIQUE 2026-2027
+===================================== -->
+
+<section class="rentree section-padding" id="rentree">
+
+    <div class="container">
+
+        <div class="rentree-wrapper reveal">
+
+            <div class="rentree-content">
+
+                <span class="rentree-label">
+                    <span></span>
+                    <span data-i18n="rentree_label">NOUVELLE ANNÉE ACADÉMIQUE</span>
+                </span>
+
+                <span class="rentree-year">2026 — 2027</span>
+
+                <h2>
+                    <span data-i18n="rentree_title">Préparez votre</span>
+                    <span data-i18n="rentree_title_highlight">avenir avec nous.</span>
+                </h2>
+
+                <p data-i18n="rentree_description">
+                    Inscrivez-vous dès maintenant au Village du Bénin.
+                    Découvrez nos formations professionnelles et
+                    construisez votre avenir dans un environnement
+                    multiculturel.
+                </p>
+
+                <div class="rentree-actions">
+
+                    <a href="inscription.html" class="rentree-button">
+                        <span data-i18n="rentree_button_register">Découvrir les inscriptions</span>
+                        <span>↗</span>
+                    </a>
+
+                    <a href="programmes.html" class="rentree-link">
+                        <span data-i18n="rentree_link_programs">Nos formations</span> →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="rentree-formations">
+
+                <span class="rentree-side-label" data-i18n="rentree_side_label">
+                    NOS FORMATIONS
+                </span>
+
+                <article class="rentree-item">
+                    <span>01</span>
+                    <div>
+                        <small data-i18n="rentree_degree_license">LICENCE PROFESSIONNELLE</small>
+                        <h3 data-i18n="rentree_course_admin">Assistanat administratif</h3>
+                    </div>
+                    <span class="rentree-arrow">↗</span>
+                </article>
+
+                <article class="rentree-item">
+                    <span>02</span>
+                    <div>
+                        <small>BTS</small>
+                        <h3 data-i18n="rentree_course_secretariat">Secrétariat commercial bilingue</h3>
+                    </div>
+                    <span class="rentree-arrow">↗</span>
+                </article>
+
+                <article class="rentree-item">
+                    <span>03</span>
+                    <div>
+                        <small>BTS</small>
+                        <h3 data-i18n="rentree_course_tourism">Tourisme et loisirs</h3>
+                    </div>
+                    <span class="rentree-arrow">↗</span>
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     3. PRÉSENTATION
+===================================== -->
+
+<section class="presentation section-padding" id="presentation">
+
+    <div class="container presentation-container">
+
+        <div class="presentation-content reveal">
+
+            <span class="section-label" data-i18n="presentation_label">
+                À PROPOS DE NOUS
+            </span>
+
+            <h2>
+                <span data-i18n="presentation_title">Découvrez le</span>
+                <span data-i18n="presentation_name">Village du Bénin</span>
+            </h2>
+
+            <p class="presentation-intro" data-i18n="presentation_intro">
+                Un espace d’apprentissage, d’échanges culturels
+                et de découverte des langues au sein de
+                l’Université de Lomé.
+            </p>
+
+            <p data-i18n="presentation_text_1">
+                Le Village du Bénin accueille des apprenants
+                de différents horizons et favorise l’apprentissage
+                des langues dans un cadre universitaire ouvert
+                sur le monde.
+            </p>
+
+            <p data-i18n="presentation_text_2">
+                Il contribue aux échanges interculturels,
+                au partage des connaissances et à la découverte
+                de nouvelles perspectives.
+            </p>
+
+            <a href="histoire.html" class="text-link">
+                <span data-i18n="presentation_history_link">Découvrir notre histoire</span>
+                <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+
+        <div class="presentation-visual reveal">
+
+            <div class="presentation-card">
+
+                <span class="presentation-star">✦</span>
+
+                <span class="presentation-small-label" data-i18n="presentation_spirit">
+                    NOTRE ESPRIT
+                </span>
+
+                <h3 data-i18n="presentation_card_title">
+                    Apprendre autrement.
+                </h3>
+
+                <p data-i18n="presentation_card_text">
+                    Des langues, des cultures et des rencontres
+                    au cœur de l’expérience universitaire.
+                </p>
+
+                <div class="presentation-card-footer">
+                    <span></span>
+                    <span data-i18n="presentation_location">Université de Lomé · Togo</span>
+                </div>
+
+            </div>
+
+            <div class="presentation-decoration"></div>
+            <div class="presentation-circle"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     4. NOS FORMATIONS
+===================================== -->
+
+<section class="formations section-padding" id="formations">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label" data-i18n="formations_label">NOS FORMATIONS</span>
+
+            <h2>
+                <span data-i18n="formations_title">Construisez votre</span>
+                <span data-i18n="formations_title_highlight">avenir professionnel</span>
+            </h2>
+
+            <p data-i18n="formations_intro">
+                Découvrez nos parcours de formation et développez
+                les compétences nécessaires pour votre avenir.
+            </p>
+
+        </div>
+
+        <div class="formations-grid">
+
+            <article class="formation-card reveal">
+
+                <div class="formation-icon">▤</div>
+
+                <span class="formation-type" data-i18n="formation_license_type">
+                    LICENCE PROFESSIONNELLE
+                </span>
+
+                <h3 data-i18n="formation_admin_title">Assistanat administratif</h3>
+
+                <p data-i18n="formation_admin_description">
+                    Développez vos compétences en organisation,
+                    gestion administrative et communication
+                    professionnelle.
+                </p>
+
+                <a href="programmes.html" class="card-link">
+                    <span data-i18n="formation_discover_link">Découvrir la formation</span>
+                    <span>→</span>
+                </a>
+
+            </article>
+
+            <article class="formation-card featured reveal">
+
+                <div class="formation-icon">文</div>
+
+                <span class="formation-type" data-i18n="formation_bts_type">BTS</span>
+
+                <h3 data-i18n="formation_secretariat_title">Secrétariat commercial bilingue</h3>
+
+                <p data-i18n="formation_secretariat_description">
+                    Renforcez vos compétences en secrétariat,
+                    communication et environnement commercial
+                    bilingue.
+                </p>
+
+                <a href="programmes.html" class="card-link">
+                    <span data-i18n="formation_discover_link">Découvrir la formation</span>
+                    <span>→</span>
+                </a>
+
+            </article>
+
+            <article class="formation-card reveal">
+
+                <div class="formation-icon">⌖</div>
+
+                <span class="formation-type" data-i18n="formation_bts_type">BTS</span>
+
+                <h3 data-i18n="formation_tourism_title">Tourisme et loisirs</h3>
+
+                <p data-i18n="formation_tourism_description">
+                    Découvrez les domaines du tourisme,
+                    de l'accueil et de l'organisation
+                    des activités de loisirs.
+                </p>
+
+                <a href="programmes.html" class="card-link">
+                    <span data-i18n="formation_discover_link">Découvrir la formation</span>
+                    <span>→</span>
+                </a>
+
+            </article>
+
+        </div>
+
+        <div class="section-bottom-link reveal">
+
+            <a href="programmes.html" class="text-link">
+                <span data-i18n="formations_all_link">Voir tous les programmes</span>
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     SECTION FORMATIONS LINGUISTIQUES
+========================================= -->
+
+<section class="formations-linguistiques" id="formations-linguistiques">
+
+    <div class="linguistique-container">
+
+        <!-- INTRODUCTION -->
+        <div class="linguistique-header">
+
+            <span class="linguistique-label" data-i18n="linguistique_label">
+                DÉVELOPPEZ VOTRE POTENTIEL
+            </span>
+
+            <h2>
+                <span data-i18n="linguistique_title">FORMATIONS</span>
+                <span data-i18n="linguistique_title_highlight">LINGUISTIQUES</span>
+            </h2>
+
+            <h3 data-i18n="linguistique_subtitle">
+                Apprendre une langue, découvrir de nouvelles opportunités !
+            </h3>
+
+            <p data-i18n="linguistique_intro">
+                Étudiants, particuliers et professionnels,
+                découvrez nos programmes linguistiques conçus
+                pour développer vos compétences et vous ouvrir
+                de nouvelles perspectives.
+            </p>
+
+        </div>
+
+        <!-- CARTES DES FORMATIONS -->
+        <div class="linguistique-grid">
+
+            <!-- FRANÇAIS -->
+            <article class="linguistique-card">
+
+                <div class="linguistique-card-top">
+                    <span class="linguistique-icon">🇫🇷</span>
+                    <span class="linguistique-number">01</span>
+                </div>
+
+                <span class="linguistique-category" data-i18n="linguistique_french_category">
+                    LANGUE FRANÇAISE
+                </span>
+
+                <h3 data-i18n="linguistique_french_title">Français Langue Étrangère (FLE)</h3>
+
+                <p data-i18n="linguistique_french_description">
+                    Améliorez votre maîtrise du français,
+                    développez votre expression orale et écrite
+                    et gagnez en confiance dans vos échanges.
+                </p>
+
+                <div class="linguistique-card-footer">
+                    <span data-i18n="linguistique_more">En savoir plus</span>
+                    <span class="linguistique-arrow">↗</span>
+                </div>
+
+            </article>
+
+            <!-- IMMERSION -->
+            <article class="linguistique-card linguistique-card-featured">
+
+                <div class="linguistique-card-top">
+                    <span class="linguistique-icon">🌍</span>
+                    <span class="linguistique-number">02</span>
+                </div>
+
+                <span class="linguistique-category" data-i18n="linguistique_immersion_category">
+                    EXPÉRIENCE LINGUISTIQUE
+                </span>
+
+                <h3 data-i18n="linguistique_immersion_title">Programmes d'immersion francophone</h3>
+
+                <p data-i18n="linguistique_immersion_description">
+                    Découvrez la langue et la culture francophones
+                    à travers une expérience immersive favorisant
+                    la pratique et les échanges.
+                </p>
+
+                <div class="linguistique-card-footer">
+                    <span data-i18n="linguistique_more">En savoir plus</span>
+                    <span class="linguistique-arrow">↗</span>
+                </div>
+
+            </article>
+
+            <!-- ANGLAIS -->
+            <article class="linguistique-card">
+
+                <div class="linguistique-card-top">
+                    <span class="linguistique-icon">🇬🇧</span>
+                    <span class="linguistique-number">03</span>
+                </div>
+
+                <span class="linguistique-category" data-i18n="linguistique_english_category">
+                    LANGUE ANGLAISE
+                </span>
+
+                <h3 data-i18n="linguistique_english_title">Cours d'anglais</h3>
+
+                <p data-i18n="linguistique_english_description">
+                    Développez vos compétences en anglais
+                    pour vos études, votre vie professionnelle
+                    et vos échanges à l'international.
+                </p>
+
+                <div class="linguistique-card-footer">
+                    <span data-i18n="linguistique_more">En savoir plus</span>
+                    <span class="linguistique-arrow">↗</span>
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- ATOUTS -->
+        <div class="linguistique-bottom">
+
+            <div class="linguistique-bottom-title">
+                <span class="linguistique-check-icon">✓</span>
+
+                <div>
+                    <h3 data-i18n="linguistique_approach_title">
+                        Une approche centrée sur la pratique
+                    </h3>
+                    <p data-i18n="linguistique_approach_description">
+                        Apprenez, échangez et progressez
+                        dans un environnement stimulant.
+                    </p>
+                </div>
+            </div>
+
+            <div class="linguistique-benefits">
+
+                <div class="linguistique-benefit">
+                    <span>✓</span>
+                    <span data-i18n="linguistique_benefit_1">Méthode pratique et interactive</span>
+                </div>
+
+                <div class="linguistique-benefit">
+                    <span>✓</span>
+                    <span data-i18n="linguistique_benefit_2">Apprentissage adapté</span>
+                </div>
+
+                <div class="linguistique-benefit">
+                    <span>✓</span>
+                    <span data-i18n="linguistique_benefit_3">Attestation de formation</span>
+                </div>
+
+            </div>
+
+           <a href="inscription.html"
+                class="linguistique-button">
+                <span data-i18n="linguistique_button">Découvrir nos formations</span>
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     LE MOT DU DIRECTEUR GENERAL
+===================================== -->
+
+<section class="dg-section" id="mot-dg">
+
+    <div class="dg-container">
+
+        <!-- TITRE -->
+        <div class="dg-heading dg-reveal">
+
+            <span class="dg-eyebrow" data-i18n="dg_eyebrow">
+                NOTRE ENGAGEMENT
+            </span>
+
+            <h2>
+                <span data-i18n="dg_title">Le mot du</span>
+                <span data-i18n="dg_title_highlight">Directeur général</span>
+            </h2>
+
+            <p data-i18n="dg_intro">
+                Une vision, une ambition et un engagement
+                au service de la formation et de l'excellence.
+            </p>
+
+        </div>
+
+        <div class="dg-content">
+
+            <!-- PHOTO DU DIRECTEUR -->
+            <div class="dg-photo-wrapper dg-reveal">
+
+                <div class="dg-photo-decoration"></div>
+
+                <img
+                    src="/frontend/image/photo du dg.jpeg"
+                    alt="Photo du Directeur général du Village du Bénin"
+                    class="dg-photo"
+                    loading="lazy"
+                    data-i18n-alt="dg_photo_alt"
+                >
+
+                <div class="dg-photo-caption">
+                    <span data-i18n="dg_photo_caption">Direction générale</span>
+                    <strong data-i18n="dg_photo_name">Village du Bénin</strong>
+                </div>
+
+            </div>
+
+            <!-- MESSAGE DU DIRECTEUR -->
+            <div class="dg-message dg-reveal">
+
+                <div class="dg-quote-icon">“</div>
+
+                <h3 data-i18n="dg_message_title">
+                    Construire l'avenir par le savoir
+                    et la maîtrise des langues.
+                </h3>
+
+                <p data-i18n="dg_message_1">
+                    Au Village du Bénin, nous croyons que
+                    la maîtrise des langues est une clé
+                    essentielle pour ouvrir les portes du
+                    savoir, favoriser le dialogue entre les
+                    cultures et construire un avenir meilleur.
+                </p>
+
+                <p data-i18n="dg_message_2">
+                    Notre engagement est d'offrir à chaque
+                    apprenant une formation de qualité,
+                    un accompagnement adapté et un
+                    environnement propice à son
+                    épanouissement personnel et professionnel.
+                </p>
+
+                <p data-i18n="dg_message_3">
+                    Ensemble, faisons de l'éducation,
+                    de la connaissance et de l'ouverture
+                    sur le monde les fondements de notre avenir.
+                </p>
+
+                <div class="dg-signature">
+
+                    <div class="dg-signature-line"></div>
+
+                    <div>
+                        <strong data-i18n="dg_signature_title">Le Directeur général</strong>
+                        <span data-i18n="dg_signature_subtitle">Village du Bénin – Université de Lomé</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     5. NOS ATOUTS
+===================================== -->
+
+<section class="atouts section-padding" id="atouts">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label" data-i18n="atouts_label">
+                POURQUOI NOUS CHOISIR ?
+            </span>
+
+            <h2>
+                <span data-i18n="atouts_title">Un environnement propice</span>
+                <span data-i18n="atouts_title_highlight">à votre réussite</span>
+            </h2>
+
+            <p data-i18n="atouts_intro">
+                Découvrez les avantages et les opportunités
+                qui accompagnent votre parcours au Village du Bénin.
+            </p>
+
+        </div>
+
+        <div class="atouts-grid">
+
+            <article class="atout-card reveal">
+
+                <div class="atout-icon">◎</div>
+
+                <span class="card-number">01</span>
+
+                <h3 data-i18n="atout_immersion_title">Immersion linguistique</h3>
+
+                <p data-i18n="atout_immersion_description">
+                    Bénéficiez d'un stage d'immersion linguistique
+                    offert à la fin de la première année à
+                    l'Université de Cape Coast au Ghana.
+                </p>
+
+            </article>
+
+            <article class="atout-card reveal">
+
+                <div class="atout-icon">◇</div>
+
+                <span class="card-number">02</span>
+
+                <h3 data-i18n="atout_experience_title">Expérience professionnelle</h3>
+
+                <p data-i18n="atout_experience_description">
+                    Profitez d'un accompagnement pour les stages
+                    en entreprise en vue de la rédaction du mémoire
+                    pour le BTS ou de la validation de la Licence.
+                </p>
+
+            </article>
+
+            <article class="atout-card reveal">
+
+                <div class="atout-icon">▤</div>
+
+                <span class="card-number">03</span>
+
+                <h3 data-i18n="atout_resources_title">Ressources documentaires</h3>
+
+                <p data-i18n="atout_resources_description">
+                    Profitez de ressources documentaires
+                    et d'espaces dédiés à l'apprentissage
+                    et à la recherche.
+                </p>
+
+            </article>
+
+            <article class="atout-card reveal">
+
+                <div class="atout-icon">⌘</div>
+
+                <span class="card-number">04</span>
+
+                <h3 data-i18n="atout_multicultural_title">Cadre multiculturel</h3>
+
+                <p data-i18n="atout_multicultural_description">
+                    Évoluez dans un environnement multiculturel
+                    avec un encadrement performant favorisant
+                    l'apprentissage et le développement personnel.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     6. NOTRE HISTOIRE
+===================================== -->
+
+<section class="histoire section-padding" id="histoire">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label" data-i18n="histoire_label">NOTRE HISTOIRE</span>
+
+            <h2>
+                <span data-i18n="histoire_title">Une histoire tournée</span>
+                <span data-i18n="histoire_title_highlight">vers le monde</span>
+            </h2>
+
+            <p data-i18n="histoire_intro">
+                Découvrez le parcours du Village du Bénin
+                et sa place dans l’apprentissage des langues
+                et les échanges culturels.
+            </p>
+
+        </div>
+
+        <div class="histoire-grid">
+
+            <div class="histoire-visual reveal">
+
+                <div class="histoire-visual-content">
+                    <span>✦</span>
+                    <h3 data-i18n="histoire_visual_title">Le savoir nous rapproche.</h3>
+                    <p data-i18n="histoire_visual_location">UNIVERSITÉ DE LOMÉ · TOGO</p>
+                </div>
+
+            </div>
+
+            <div class="histoire-timeline">
+
+                <article class="histoire-event reveal">
+
+                    <span class="histoire-year">1968</span>
+
+                    <div>
+                        <h3 data-i18n="histoire_event_1968_title">Les premières étapes</h3>
+                        <p data-i18n="histoire_event_1968_description">
+                            Une période importante pour retracer
+                            les débuts et les premières initiatives
+                            liées à l'histoire du Village du Bénin.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="histoire-event reveal">
+
+                    <span class="histoire-year">1975</span>
+
+                    <div>
+                        <h3 data-i18n="histoire_event_1975_title">Une nouvelle étape</h3>
+                        <p data-i18n="histoire_event_1975_description">
+                            Une période à découvrir pour comprendre
+                            l'évolution de ses activités et de ses
+                            programmes d'apprentissage.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="histoire-event reveal">
+
+                    <span class="histoire-year" data-i18n="histoire_event_today">Aujourd'hui</span>
+
+                    <div>
+                        <h3 data-i18n="histoire_event_today_title">Un espace d'échanges</h3>
+                        <p data-i18n="histoire_event_today_description">
+                            Le Village du Bénin poursuit sa vocation
+                            d'apprentissage et de rencontre entre
+                            les langues et les cultures.
+                        </p>
+                    </div>
+
+                </article>
+
+                <a href="histoire.html" class="text-link">
+                    <span data-i18n="histoire_link">Lire toute notre histoire</span>
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     7. NOS STAGES
+===================================== -->
+
+<section class="stages section-padding" id="stages">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label" data-i18n="stages_label">APPRENEZ À VOTRE RYTHME</span>
+
+            <h2>
+                <span data-i18n="stages_title">Une formule adaptée</span>
+                <span data-i18n="stages_title_highlight">à vos objectifs</span>
+            </h2>
+
+            <p data-i18n="stages_intro">
+                Choisissez une durée d’apprentissage adaptée
+                à votre disponibilité, votre parcours et vos objectifs.
+            </p>
+
+        </div>
+
+        <div class="stages-grid">
+
+            <article class="stage-card reveal">
+
+                <div class="stage-top">
+                    <span>01</span>
+                    <small data-i18n="stage_short_format">FORMAT COURT</small>
+                </div>
+
+                <h3 data-i18n="stage_short_duration">6 semaines</h3>
+
+                <p data-i18n="stage_short_description">
+                    Une formule intensive pour découvrir une langue
+                    et progresser sur une période courte.
+                </p>
+
+                <a href="actualites.html" class="card-link">
+                    <span data-i18n="stage_more">En savoir plus</span> <span>→</span>
+                </a>
+
+            </article>
+
+            <article class="stage-card stage-featured reveal">
+
+                <div class="stage-top">
+                    <span>02</span>
+                    <small data-i18n="stage_medium_format">FORMAT INTERMÉDIAIRE</small>
+                </div>
+
+                <h3 data-i18n="stage_medium_duration">3 mois</h3>
+
+                <p data-i18n="stage_medium_description">
+                    Une période d’apprentissage pour développer
+                    progressivement vos compétences linguistiques.
+                </p>
+
+                <a href="actualites.html" class="card-link">
+                    <span data-i18n="stage_more">En savoir plus</span> <span>→</span>
+                </a>
+
+            </article>
+
+            <article class="stage-card reveal">
+
+                <div class="stage-top">
+                    <span>03</span>
+                    <small data-i18n="stage_advanced_format">FORMAT APPROFONDI</small>
+                </div>
+
+                <h3 data-i18n="stage_advanced_duration">4 mois</h3>
+
+                <p data-i18n="stage_advanced_description">
+                    Un parcours plus long pour approfondir
+                    vos connaissances et consolider vos acquis.
+                </p>
+
+                <a href="actualites.html" class="card-link">
+                    <span data-i18n="stage_more">En savoir plus</span> <span>→</span>
+                </a>
+
+            </article>
+
+            <article class="stage-card reveal">
+
+                <div class="stage-top">
+                    <span>04</span>
+                    <small data-i18n="stage_year_format">PARCOURS ANNUEL</small>
+                </div>
+
+                <h3 data-i18n="stage_year_duration">Une année académique</h3>
+
+                <p data-i18n="stage_year_description">
+                    Un parcours de longue durée pour suivre
+                    un apprentissage organisé sur l’année.
+                </p>
+
+                <a href="actualites.html" class="card-link">
+                    <span data-i18n="stage_more">En savoir plus</span> <span>→</span>
+                </a>
+
+            </article>
+
+        </div>
+
+        <p class="section-note reveal" data-i18n="stages_note">
+            Les modalités et les périodes d’inscription sont
+            à confirmer auprès de l’administration du Village du Bénin.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =====================================
+     8. ADMISSION ET FRAIS
+===================================== -->
+
+<section class="admission section-padding" id="admission">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label" data-i18n="admission_label">
+                PRÉPAREZ VOTRE AVENIR
+            </span>
+
+            <h2>
+                <span data-i18n="admission_title">Tout savoir sur votre</span>
+                <span data-i18n="admission_title_highlight">admission</span>
+            </h2>
+
+            <p data-i18n="admission_intro">
+                Retrouvez les conditions d'admission et les
+                informations financières pour préparer votre
+                inscription au Village du Bénin.
+            </p>
+
+        </div>
+
+        <div class="admission-grid">
+
+            <article class="admission-card reveal">
+
+                <span class="admission-number">01</span>
+
+                <div class="admission-icon">✓</div>
+
+                <h3 data-i18n="admission_conditions_title">Conditions d'admission</h3>
+
+                <p data-i18n="admission_conditions_1">
+                    La formation est ouverte aux titulaires
+                    du Baccalauréat ou d'un diplôme équivalent
+                    pour les étudiants étrangers.
+                </p>
+
+                <p data-i18n="admission_conditions_2">
+                    Pour l'admission en Licence professionnelle,
+                    les candidats doivent être titulaires d'un BTS.
+                </p>
+
+                <p data-i18n="admission_conditions_3">
+                    L'admission s'effectue sur la base
+                    d'un test de sélection.
+                </p>
+
+            </article>
+
+            <article class="admission-card reveal">
+
+                <span class="admission-number">02</span>
+
+                <div class="admission-icon">▤</div>
+
+                <h3 data-i18n="admission_documents_title">Dossiers à fournir</h3>
+
+                <ul class="admission-documents">
+
+                    <li data-i18n="admission_document_1">
+                        Une fiche d'inscription à remplir au
+                        Secrétariat de la direction des études.
+                    </li>
+
+                    <li data-i18n="admission_document_2">
+                        Une copie légalisée de l'acte de naissance.
+                    </li>
+
+                    <li data-i18n="admission_document_3">
+                        Une copie légalisée du certificat de nationalité.
+                    </li>
+
+                    <li data-i18n="admission_document_4">
+                        Une copie légalisée de l'attestation ou du
+                        diplôme du Bac II ou diplôme équivalent.
+                    </li>
+
+                    <li data-i18n="admission_document_5">
+                        Une copie légalisée des relevés de notes
+                        du Bac II et de la classe de Terminale.
+                    </li>
+
+                    <li data-i18n="admission_document_6">
+                        Pour la Licence : une copie légalisée de
+                        l'attestation du relevé de notes du BTS et
+                        des relevés de notes des deux années.
+                    </li>
+
+                    <li data-i18n="admission_document_7">
+                        Deux photos d'identité sur fond blanc.
+                    </li>
+
+                </ul>
+
+            </article>
+
+        </div>
+
+
+        <!-- FRAIS -->
+
+        <div class="frais-heading reveal">
+
+            <span class="section-label" data-i18n="fees_label">
+                INFORMATIONS FINANCIÈRES
+            </span>
+
+            <h3 data-i18n="fees_title">Frais de formation et d'hébergement</h3>
+
+            <p data-i18n="fees_intro">
+                Retrouvez les principaux frais communiqués
+                pour la rentrée académique 2026-2027.
+            </p>
+
+        </div>
+
+        <div class="frais-grid">
+
+            <article class="frais-card reveal">
+
+                <span class="frais-label" data-i18n="fee_registration_label">INSCRIPTION</span>
+
+                <h3>20 000 <small>FCFA</small></h3>
+
+                <p data-i18n="fee_registration_description">Frais d'inscription</p>
+
+            </article>
+
+            <article class="frais-card reveal">
+
+                <span class="frais-label" data-i18n="fee_first_year_label">PREMIÈRE ANNÉE</span>
+
+                <h3>520 000 <small>FCFA</small></h3>
+
+                <p data-i18n="fee_first_year_description">Frais d'études par an</p>
+
+            </article>
+
+            <article class="frais-card reveal">
+
+                <span class="frais-label" data-i18n="fee_second_year_label">DEUXIÈME ANNÉE</span>
+
+                <h3>450 000 <small>FCFA</small></h3>
+
+                <p data-i18n="fee_second_year_description">Frais d'études par an</p>
+
+            </article>
+
+            <article class="frais-card reveal">
+
+                <span class="frais-label" data-i18n="fee_license_label">LICENCE</span>
+
+                <h3>450 000 <small>FCFA</small></h3>
+
+                <p data-i18n="fee_license_description">Frais d'études par an</p>
+
+            </article>
+
+            <article class="frais-card frais-featured reveal">
+
+                <span class="frais-label" data-i18n="fee_accommodation_label">HÉBERGEMENT</span>
+
+                <h3>15 000 <small>FCFA</small></h3>
+
+                <p data-i18n="fee_accommodation_description">Par mois</p>
+
+            </article>
+
+        </div>
+
+
+        <div class="admission-footer reveal">
+
+            <div>
+
+                <span data-i18n="admission_cta_label">VOUS SOUHAITEZ NOUS REJOINDRE ?</span>
+
+                <h3 data-i18n="admission_cta_title">
+                    Préparez dès maintenant votre dossier.
+                </h3>
+
+            </div>
+
+            <a href="inscription.html" class="btn-primary">
+                <span data-i18n="admission_cta_button">Modalités d'inscription</span>
+                <span>→</span>
+            </a>
+
+        </div>
+
+        <p class="section-note reveal" data-i18n="admission_note">
+            Pour toute précision sur les frais et les modalités
+            de paiement, veuillez contacter l'administration
+            du Village du Bénin.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     9. ÉVALUATION
+===================================== -->
+
+<section class="evaluation section-padding" id="evaluation">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label" data-i18n="evaluation_label">VOTRE PROGRESSION</span>
+
+            <h2>
+                <span data-i18n="evaluation_title">Apprendre, progresser</span>
+                <span data-i18n="evaluation_title_highlight">et évoluer</span>
+            </h2>
+
+            <p data-i18n="evaluation_intro">
+                Un parcours d’apprentissage gagne en efficacité
+                lorsqu’il s’accompagne d’un suivi régulier
+                et d’une évaluation adaptée.
+            </p>
+
+        </div>
+
+        <div class="evaluation-grid">
+
+            <div class="evaluation-intro reveal">
+
+                <span class="evaluation-number">01</span>
+
+                <h3 data-i18n="evaluation_intro_title">Chaque étape compte.</h3>
+
+                <p data-i18n="evaluation_intro_text">
+                    L’apprentissage des langues demande de la pratique,
+                    de la régularité et une bonne compréhension
+                    des acquis.
+                </p>
+
+                <a href="#contact" class="btn-primary">
+                    <span data-i18n="evaluation_contact">Nous contacter</span> <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="evaluation-list">
+
+                <article class="evaluation-item reveal">
+
+                    <span class="evaluation-icon">◎</span>
+
+                    <div>
+                        <h3 data-i18n="evaluation_item_1_title">Évaluer les acquis</h3>
+                        <p data-i18n="evaluation_item_1_text">
+                            Identifier les connaissances et les compétences
+                            développées au cours de l’apprentissage.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="evaluation-item reveal">
+
+                    <span class="evaluation-icon">↗</span>
+
+                    <div>
+                        <h3 data-i18n="evaluation_item_2_title">Suivre la progression</h3>
+                        <p data-i18n="evaluation_item_2_text">
+                            Observer les progrès et les points à renforcer
+                            tout au long du parcours.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="evaluation-item reveal">
+
+                    <span class="evaluation-icon">✓</span>
+
+                    <div>
+                        <h3 data-i18n="evaluation_item_3_title">Valoriser les compétences</h3>
+                        <p data-i18n="evaluation_item_3_text">
+                            Mettre en valeur les connaissances acquises
+                            et les objectifs atteints.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+        <p class="section-note reveal" data-i18n="evaluation_note">
+            Les modalités officielles d’évaluation et de certification
+            sont à confirmer auprès de l’administration.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     10. ORGANISATION
+===================================== -->
+
+<section class="organisation section-padding" id="organisation">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label" data-i18n="organisation_label">NOTRE ORGANISATION</span>
+
+            <h2>
+                <span data-i18n="organisation_title">Un cadre structuré</span>
+                <span data-i18n="organisation_title_highlight">pour mieux apprendre</span>
+            </h2>
+
+            <p data-i18n="organisation_intro">
+                Découvrez les différents aspects de la vie
+                et du fonctionnement du Village du Bénin.
+            </p>
+
+        </div>
+
+        <div class="organisation-grid">
+
+            <article class="organisation-card reveal">
+
+                <span class="organisation-icon">⌂</span>
+
+                <small data-i18n="organisation_card_1_label">01 / CADRE</small>
+
+                <h3 data-i18n="organisation_card_1_title">Un environnement universitaire</h3>
+
+                <p data-i18n="organisation_card_1_text">
+                    Un espace dédié à l’apprentissage des langues
+                    et aux échanges culturels au sein de
+                    l’Université de Lomé.
+                </p>
+
+            </article>
+
+            <article class="organisation-card reveal">
+
+                <span class="organisation-icon">▤</span>
+
+                <small data-i18n="organisation_card_2_label">02 / FORMATION</small>
+
+                <h3 data-i18n="organisation_card_2_title">Des parcours d’apprentissage</h3>
+
+                <p data-i18n="organisation_card_2_text">
+                    Des formations et des stages à découvrir
+                    selon les programmes et les modalités
+                    proposés par l’établissement.
+                </p>
+
+            </article>
+
+            <article class="organisation-card reveal">
+
+                <span class="organisation-icon">◎</span>
+
+                <small data-i18n="organisation_card_3_label">03 / ÉCHANGES</small>
+
+                <h3 data-i18n="organisation_card_3_title">Une ouverture sur les cultures</h3>
+
+                <p data-i18n="organisation_card_3_text">
+                    Un cadre propice aux rencontres, au partage
+                    des connaissances et à la découverte
+                    de différentes cultures.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="organisation-footer reveal">
+
+            <div>
+                <span data-i18n="organisation_footer_label">NOTRE ENGAGEMENT</span>
+                <h3 data-i18n="organisation_footer_title">Favoriser l’apprentissage et le partage.</h3>
+            </div>
+
+            <a href="#contact" class="btn-primary">
+                <span data-i18n="organisation_contact">Nous contacter</span> <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =====================================
+     11. VIE ET SERVICES
+===================================== -->
+
+<section class="services section-padding" id="services">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label" data-i18n="services_label">VOTRE ENVIRONNEMENT</span>
+
+            <h2>
+                <span data-i18n="services_title">Des espaces pour</span>
+                <span data-i18n="services_title_highlight">apprendre et progresser</span>
+            </h2>
+
+            <p data-i18n="services_intro">
+                Découvrez les ressources et les équipements
+                qui accompagnent les activités d’apprentissage
+                au Village du Bénin.
+            </p>
+
+        </div>
+
+        <div class="services-grid">
+
+            <article class="service-card reveal">
+
+                <div class="service-card-top">
+                    <span>▤</span>
+                    <small>01</small>
+                </div>
+
+                <h3 data-i18n="service_documentation_title">Centre de documentation</h3>
+
+                <p data-i18n="service_documentation_text">
+                    Un espace de ressources documentaires
+                    pour enrichir vos connaissances et
+                    accompagner vos recherches.
+                </p>
+
+                <span class="service-tag" data-i18n="service_documentation_tag">RESSOURCES</span>
+
+            </article>
+
+            <article class="service-card service-dark reveal">
+
+                <div class="service-card-top">
+                    <span>文</span>
+                    <small>02</small>
+                </div>
+
+                <h3 data-i18n="service_language_lab_title">Laboratoire de langues</h3>
+
+                <p data-i18n="service_language_lab_text">
+                    Un environnement dédié à la pratique
+                    linguistique et au développement
+                    des compétences orales.
+                </p>
+
+                <span class="service-tag" data-i18n="service_language_lab_tag">APPRENTISSAGE</span>
+
+            </article>
+
+            <article class="service-card reveal">
+
+                <div class="service-card-top">
+                    <span>⌘</span>
+                    <small>03</small>
+                </div>
+
+                <h3 data-i18n="service_computer_title">Salles informatiques</h3>
+
+                <p data-i18n="service_computer_text">
+                    Des espaces équipés pour accompagner
+                    les activités pédagogiques utilisant
+                    les outils numériques.
+                </p>
+
+                <span class="service-tag" data-i18n="service_computer_tag">NUMÉRIQUE</span>
+
+            </article>
+
+        </div>
+
+        <div class="services-banner reveal">
+
+            <div>
+                <span class="services-banner-icon">✦</span>
+            </div>
+
+            <div class="services-banner-content">
+
+                <h3 data-i18n="services_banner_title">Un environnement dédié à l’apprentissage</h3>
+
+                <p data-i18n="services_banner_text">
+                    Le Village du Bénin, au sein de l’Université de Lomé.
+                </p>
+
+            </div>
+
+            <a href="infrastructures.html" class="btn-outline-dark">
+                <span data-i18n="services_banner_button">Nos infrastructures</span> <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     12. ACTUALITÉS
+===================================== -->
+
+<section class="actualites section-padding" id="actualites">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label" data-i18n="actualites_label">LA VIE DU VILLAGE</span>
+
+            <h2>
+                <span data-i18n="actualites_title">Actualités et</span>
+                <span data-i18n="actualites_title_highlight">événements</span>
+            </h2>
+
+            <p data-i18n="actualites_intro">
+                Retrouvez les informations, les activités et
+                les temps forts de la vie au Village du Bénin.
+            </p>
+
+        </div>
+
+        <div class="actualites-grid">
+
+            <article class="actualite-card reveal">
+
+                <div class="actualite-visual actualite-green">
+                    <span>01</span>
+                    <small data-i18n="actualite_formation_visual_label">FORMATION</small>
+                </div>
+
+                <div class="actualite-content">
+
+                    <span class="actualite-category" data-i18n="actualite_formation_category">FORMATION</span>
+
+                    <h3 data-i18n="actualite_formation_title">Les formations au Village du Bénin</h3>
+
+                    <p data-i18n="actualite_formation_text">
+                        Découvrez les parcours de formation proposés
+                        et les possibilités d’apprentissage.
+                    </p>
+
+                    <a href="programmes.html" class="card-link">
+                        <span data-i18n="actualite_formation_link">Découvrir</span> <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="actualite-card reveal">
+
+                <div class="actualite-visual actualite-cream">
+                    <span>02</span>
+                    <small data-i18n="actualite_culture_visual_label">CULTURE</small>
+                </div>
+
+                <div class="actualite-content">
+
+                    <span class="actualite-category" data-i18n="actualite_culture_category">CULTURE</span>
+
+                    <h3 data-i18n="actualite_culture_title">Échanges et découvertes culturelles</h3>
+
+                    <p data-i18n="actualite_culture_text">
+                        Un espace de rencontre pour découvrir les langues,
+                        les cultures et de nouvelles perspectives.
+                    </p>
+
+                    <a href="vie-etudiante.html" class="card-link">
+                        <span data-i18n="actualite_culture_link">En savoir plus</span> <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="actualite-card reveal">
+
+                <div class="actualite-visual actualite-blue">
+                    <span>03</span>
+                    <small data-i18n="actualite_rentree_visual_label">RENTRÉE 2026-2027</small>
+                </div>
+
+                <div class="actualite-content">
+
+                    <span class="actualite-category" data-i18n="actualite_rentree_category">INSCRIPTIONS</span>
+
+                    <h3 data-i18n="actualite_rentree_title">Préparez votre rentrée académique</h3>
+
+                    <p data-i18n="actualite_rentree_text">
+                        Découvrez les conditions d'admission,
+                        les pièces à fournir et les frais de formation
+                        pour la rentrée 2026-2027.
+                    </p>
+
+                    <a href="#admission" class="card-link">
+                        <span data-i18n="actualite_rentree_link">En savoir plus</span> <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="section-bottom-link reveal">
+
+            <a href="actualites.html" class="text-link">
+                <span data-i18n="actualites_all_link">Toutes les actualités</span> <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =====================================
+     13. CONTACT
+===================================== -->
+
+<section class="contact section-padding" id="contact">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label" data-i18n="contact_label">RESTONS EN CONTACT</span>
+
+            <h2>
+                <span data-i18n="contact_title">Parlons de</span>
+                <span data-i18n="contact_title_highlight">votre projet</span>
+            </h2>
+
+            <p data-i18n="contact_intro">
+                Besoin d'informations sur nos formations ou nos activités ?
+                Envoyez-nous votre message.
+            </p>
+
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-information reveal">
+
+                <span class="contact-pill" data-i18n="contact_pill">VILLAGE DU BÉNIN</span>
+
+                <h3 data-i18n="contact_information_title">Nous sommes à votre écoute.</h3>
+
+                <p data-i18n="contact_information_text">
+                    Notre équipe est disponible pour vous orienter
+                    vers les informations dont vous avez besoin.
+                </p>
+
+
+                <div class="contact-detail">
+
+                    <span class="contact-icon">☎</span>
+
+                    <div>
+                        <small data-i18n="contact_phone_label">TÉLÉPHONE / INFOLINE</small>
+
+                        <a href="tel:+22871012525">
+                            (+228) 71 01 25 25
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-detail">
+
+                    <span class="contact-icon">✉</span>
+
+                    <div>
+                        <small data-i18n="contact_email_label">ADRESSE E-MAIL</small>
+
+                        <a href="mailto:cirelvb@gmail.com">
+                            cirelvb@gmail.com
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-detail">
+
+                    <span class="contact-icon">⌖</span>
+
+                    <div>
+                        <small data-i18n="contact_address_label">ADRESSE</small>
+
+                        <p data-i18n="contact_address_line1">CIREL – Village du Bénin</p>
+                        <p data-i18n="contact_address_line2">Campus universitaire de Lomé, Togo</p>
+                        <p data-i18n="contact_address_line3">01 BP 3724 Lomé, Togo</p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-detail">
+
+                    <span class="contact-icon">◎</span>
+
+                    <div>
+                        <small data-i18n="contact_instagram_label">INSTAGRAM</small>
+
+                        <a href="https://www.instagram.com/cirelvb/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            @cirelvb
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-motto" data-i18n="contact_motto">
+                    Apprendre · Échanger · Progresser
+                </div>
+
+            </div>
+
+
+            <div class="contact-form-wrapper reveal">
+
+                <h3 data-i18n="contact_form_title">Envoyez-nous un message</h3>
+
+                <p class="form-description" data-i18n="contact_form_description">
+                    Remplissez les champs ci-dessous.
+                </p>
+
+                <form class="contact-form" id="contact-form">
+
+                    <div class="form-group">
+
+                        <label for="contact-nom" data-i18n="contact_full_name_label">
+                            Nom complet
+                        </label>
+
+                        <input type="text"
+                               id="contact-nom"
+                               name="nom"
+                               placeholder="Votre nom et prénom"
+                               data-i18n-placeholder="contact_full_name_placeholder"
+                               autocomplete="name"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="contact-email" data-i18n="contact_email_field_label">
+                            Adresse e-mail
+                        </label>
+
+                        <input type="email"
+                               id="contact-email"
+                               name="email"
+                               placeholder="exemple@email.com"
+                               data-i18n-placeholder="contact_email_placeholder"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="contact-sujet" data-i18n="contact_subject_label">
+                            Sujet du message
+                        </label>
+
+                        <select id="contact-sujet"
+                                name="sujet"
+                                required>
+
+                            <option value="" data-i18n="contact_subject_placeholder">
+                                Choisissez un sujet
+                            </option>
+
+                            <option value="Formations" data-i18n="contact_subject_training">
+                                Formations
+                            </option>
+
+                            <option value="Inscriptions" data-i18n="contact_subject_registration">
+                                Inscriptions
+                            </option>
+
+                            <option value="Stages" data-i18n="contact_subject_internships">
+                                Stages
+                            </option>
+
+                            <option value="Autre demande" data-i18n="contact_subject_other">
+                                Autre demande
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="contact-message" data-i18n="contact_message_label">
+                            Votre message
+                        </label>
+
+                        <textarea id="contact-message"
+                                  name="message"
+                                  rows="5"
+                                  placeholder="Écrivez votre message ici..."
+                                  data-i18n-placeholder="contact_message_placeholder"
+                                  required></textarea>
+
+                    </div>
+
+
+                    <button type="submit" class="contact-submit">
+                        <span data-i18n="contact_submit">Préparer mon message</span> <span>→</span>
+                    </button>
+
+                    <p class="form-note"
+                       id="form-status"
+                       aria-live="polite"
+                       data-i18n="contact_form_status">
+
+                        Votre application de messagerie sera ouverte
+                        pour envoyer votre message.
+
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================
+     14. PIED DE PAGE
+===================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-identity">
+
+                <a href="#accueil" class="footer-logo">
+
+                    <span class="footer-logo-symbol">VB</span>
+
+                    <span>
+                        <strong>Village du Bénin</strong>
+                        <small>Université de Lomé</small>
+                    </span>
+
+                </a>
+
+                <p data-i18n="footer_description">
+                    Un espace de formation, d’apprentissage des langues
+                    et de découverte culturelle au cœur de
+                    l’Université de Lomé.
+                </p>
+
+                <a href="https://www.instagram.com/cirelvb/"
+                   class="footer-social"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <span data-i18n="footer_social">Instagram</span> ↗
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3 data-i18n="footer_navigation_title">Navigation</h3>
+
+                <ul>
+                    <li><a href="#accueil" data-i18n="footer_home">Accueil</a></li>
+                    <li><a href="histoire.html" data-i18n="footer_history">Notre histoire</a></li>
+                    <li><a href="#atouts" data-i18n="footer_strengths">Nos atouts</a></li>
+                    <li><a href="programmes.html" data-i18n="footer_training">Formations</a></li>
+                    <li><a href="#stages" data-i18n="footer_internships">Stages</a></li>
+                </ul>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3 data-i18n="footer_discover_title">Découvrir</h3>
+
+                <ul>
+                    <li><a href="#evaluation" data-i18n="footer_evaluation">Évaluation</a></li>
+                    <li><a href="#organisation" data-i18n="footer_organization">Organisation</a></li>
+                    <li><a href="vie-etudiante.html" data-i18n="footer_student_life">Vie étudiante</a></li>
+                    <li><a href="infrastructures.html" data-i18n="footer_facilities">Infrastructures</a></li>
+                    <li><a href="actualites.html" data-i18n="footer_news">Actualités</a></li>
+                </ul>
+
+            </div>
+
+
+            <div class="footer-column footer-contact">
+
+                <h3 data-i18n="footer_contact_title">Nous contacter</h3>
+
+                <p>Université de Lomé, Togo</p>
+                <p>01 BP 3724 Lomé-Togo</p>
+
+                <a href="tel:+22871012525">
+                    (+228) 71 01 25 25
+                </a>
+
+                <a href="mailto:cirelvb@gmail.com">
+                    cirelvb@gmail.com
+                </a>
+
+                <a href="#contact" class="footer-contact-button">
+                    <span data-i18n="footer_write_us">Nous écrire</span> <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="current-year"></span>
+                Village du Bénin — Université de Lomé.
+            </p>
+
+            <a href="#accueil" data-i18n="footer_back_to_top">
+                Retour en haut ↑
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="/frontend/js/translations.js"></script>
+<script src="/frontend/js/script.js"></script>
+
+</body>
+</html>

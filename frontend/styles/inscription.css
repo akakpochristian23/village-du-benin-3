@@ -1,0 +1,1171 @@
+
+/* ==========================================
+   1. VARIABLES ET RÉINITIALISATION
+========================================== */
+
+:root {
+    --vert: #17613D;
+    --vert-fonce: #10452D;
+    --vert-clair: #E8F2E9;
+    --vert-hover: #1B5E3B;
+    --creme: #F7F4EA;
+    --blanc: #FFFFFF;
+    --texte: #26352D;
+    --texte-secondaire: #718078;
+    --bordure: #E1E8E2;
+    --ombre: 0 15px 45px rgba(20, 65, 42, 0.08);
+    --rayon: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--creme);
+    color: var(--texte);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   2. EN-TÊTE
+========================================== */
+
+.entete-inscription {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--bordure);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+}
+
+.logo-inscription {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--vert-fonce);
+    text-decoration: none;
+}
+
+.logo-icone {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--vert);
+    color: var(--blanc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+}
+
+.logo-inscription strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.logo-inscription small {
+    display: block;
+    font-size: 12px;
+    color: var(--texte-secondaire);
+}
+
+.retour-accueil {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--vert);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.retour-accueil:hover {
+    color: var(--vert-hover);
+    transform: translateX(-4px);
+}
+
+
+/* ==========================================
+   3. CONTENU PRINCIPAL
+========================================== */
+
+.conteneur-inscription {
+    width: min(1100px, 90%);
+    margin: 65px auto;
+}
+
+.introduction-inscription {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.surtitre {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 16px;
+    background: var(--vert-clair);
+    color: var(--vert);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.introduction-inscription h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.2;
+    margin: 22px 0 15px;
+    color: var(--vert-fonce);
+}
+
+.introduction-inscription h1 span {
+    color: var(--vert);
+}
+
+.introduction-inscription p {
+    color: var(--texte-secondaire);
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   4. CARTE PRINCIPALE
+========================================== */
+
+.carte-inscription {
+    background: var(--blanc);
+    border-radius: 24px;
+    padding: 42px;
+    box-shadow: var(--ombre);
+    border: 1px solid rgba(23, 97, 61, 0.07);
+}
+
+.entete-carte {
+    margin-bottom: 30px;
+}
+
+.petit-titre {
+    color: var(--vert);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.entete-carte h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    color: var(--vert-fonce);
+    margin: 8px 0;
+}
+
+.entete-carte p {
+    color: var(--texte-secondaire);
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   5. CHOIX DU TYPE DE FORMATION
+========================================== */
+
+.choix-type-inscription {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.carte-type {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 30px;
+    min-height: 255px;
+    background: #FAFCFA;
+    border: 2px solid var(--bordure);
+    border-radius: 18px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.carte-type:hover {
+    border-color: var(--vert);
+    background: #F5FAF6;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(23, 97, 61, 0.09);
+}
+
+.carte-type:has(input:checked) {
+    border-color: var(--vert);
+    background: var(--vert-clair);
+    box-shadow: 0 10px 28px rgba(23, 97, 61, 0.10);
+}
+
+.carte-type input {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    accent-color: var(--vert);
+    width: 19px;
+    height: 19px;
+}
+
+.icone-type {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--vert-clair);
+    color: var(--vert);
+    font-size: 25px;
+    transition: 0.3s;
+}
+
+.carte-type:hover .icone-type,
+.carte-type:has(input:checked) .icone-type {
+    background: var(--vert);
+    color: var(--blanc);
+}
+
+.carte-type strong {
+    color: var(--vert-fonce);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.carte-type > span:not(.icone-type):not(.indication-type) {
+    color: var(--texte-secondaire);
+    font-size: 14px;
+}
+
+.indication-type {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--vert);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* ==========================================
+   6. SÉPARATEUR ET TITRES
+========================================== */
+
+.separateur-formulaire {
+    height: 1px;
+    background: var(--bordure);
+    margin: 38px 0;
+}
+
+.titre-etape {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.numero-section {
+    min-width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--vert);
+    color: var(--blanc);
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.titre-etape h3 {
+    color: var(--vert-fonce);
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.titre-etape p {
+    color: var(--texte-secondaire);
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   7. SECTIONS DU FORMULAIRE
+========================================== */
+
+.section-formulaire {
+    padding: 25px;
+    background: #FBFCFA;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    margin-bottom: 25px;
+}
+
+.section-formulaire h4 {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--vert-fonce);
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.section-formulaire h4 i {
+    color: var(--vert);
+    font-size: 18px;
+}
+
+
+/* ==========================================
+   8. GRILLE DES CHAMPS
+========================================== */
+
+.grille-champs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.champ-complet {
+    grid-column: 1 / -1;
+}
+
+.champ label {
+    color: var(--texte);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.champ label span {
+    color: #D74747;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 15px;
+    border: 1px solid #DCE5DD;
+    border-radius: 10px;
+    background: var(--blanc);
+    color: var(--texte);
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.champ textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.champ input::placeholder,
+.champ textarea::placeholder {
+    color: #A0AAA3;
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+    border-color: var(--vert);
+    box-shadow: 0 0 0 3px rgba(23, 97, 61, 0.10);
+}
+
+.champ input[readonly] {
+    background: #F0F4F0;
+    color: var(--vert-fonce);
+    font-weight: 700;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   9. BOUTONS
+========================================== */
+
+.navigation-formulaire {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.bouton-principal,
+.bouton-secondaire {
+    min-height: 51px;
+    padding: 13px 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: 0.3s ease;
+}
+
+.bouton-principal {
+    background: var(--vert);
+    border: 1px solid var(--vert);
+    color: var(--blanc);
+}
+
+.bouton-principal:hover {
+    background: var(--vert-fonce);
+    border-color: var(--vert-fonce);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(23, 97, 61, 0.18);
+}
+
+.bouton-secondaire {
+    background: var(--blanc);
+    color: var(--vert);
+    border: 1px solid var(--vert);
+}
+
+.bouton-secondaire:hover {
+    background: var(--vert-clair);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   10. INFORMATIONS D'AIDE
+========================================== */
+
+.aide-inscription {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 24px;
+    margin-top: 28px;
+    border: 1px solid #DDE9DE;
+    border-radius: 13px;
+    background: #EDF5ED;
+    color: var(--vert-fonce);
+}
+
+.aide-inscription > i {
+    font-size: 19px;
+    margin-top: 3px;
+    color: var(--vert);
+}
+
+.aide-inscription p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.aide-inscription strong {
+    color: var(--vert);
+}
+
+
+/* ==========================================
+   11. PIED DE PAGE
+========================================== */
+
+.pied-inscription {
+    padding: 25px 15px;
+    text-align: center;
+    background: var(--vert-fonce);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.pied-inscription p {
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   12. ANIMATIONS
+========================================== */
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#formulaire-professionnel:not([hidden]),
+#formulaire-linguistique:not([hidden]) {
+    animation: apparition 0.4s ease;
+}
+
+
+/* ==========================================
+   13. RESPONSIVE TABLETTE
+========================================== */
+
+@media (max-width: 850px) {
+
+    .conteneur-inscription {
+        width: 92%;
+        margin: 45px auto;
+    }
+
+    .carte-inscription {
+        padding: 30px;
+    }
+
+    .choix-type-inscription {
+        gap: 15px;
+    }
+
+    .carte-type {
+        padding: 23px;
+    }
+}
+
+
+/* ==========================================
+   14. RESPONSIVE TÉLÉPHONE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .entete-inscription {
+        padding: 13px 5%;
+        min-height: 72px;
+    }
+
+    .logo-icone {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .logo-inscription strong {
+        font-size: 12px;
+    }
+
+    .logo-inscription small {
+        font-size: 10px;
+    }
+
+    .retour-accueil {
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .conteneur-inscription {
+        width: 93%;
+        margin: 38px auto;
+    }
+
+    .introduction-inscription {
+        margin-bottom: 30px;
+    }
+
+    .introduction-inscription h1 {
+        font-size: 34px;
+    }
+
+    .introduction-inscription p {
+        font-size: 14px;
+    }
+
+    .carte-inscription {
+        padding: 22px 17px;
+        border-radius: 18px;
+    }
+
+    .choix-type-inscription {
+        grid-template-columns: 1fr;
+    }
+
+    .carte-type {
+        min-height: 225px;
+        padding: 22px;
+    }
+
+    .titre-etape {
+        gap: 12px;
+    }
+
+    .numero-section {
+        min-width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+
+    .titre-etape h3 {
+        font-size: 18px;
+    }
+
+    .titre-etape p {
+        font-size: 12px;
+    }
+
+    .section-formulaire {
+        padding: 19px 15px;
+    }
+
+    .section-formulaire h4 {
+        font-size: 14px;
+    }
+
+    .grille-champs {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .champ-complet {
+        grid-column: auto;
+    }
+
+    .navigation-formulaire {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bouton-principal,
+    .bouton-secondaire {
+        width: 100%;
+    }
+
+    .aide-inscription {
+        padding: 17px;
+    }
+
+    .aide-inscription p {
+        font-size: 12px;
+    }
+
+    .pied-inscription p {
+        font-size: 11px;
+    }
+}
+
+
+/* ==========================================
+   15. PETITS ÉCRANS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .retour-accueil {
+        font-size: 10px;
+    }
+
+    .introduction-inscription h1 {
+        font-size: 29px;
+    }
+
+    .carte-inscription {
+        padding: 17px 12px;
+    }
+
+    .carte-type {
+        padding: 18px;
+    }
+
+}
+
+
+.entete-inscription {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* ==========================================
+   CHAMP TÉLÉPHONE AVEC INDICATIF
+========================================== */
+
+.telephone-groupe {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+}
+
+.telephone-groupe select {
+    flex: 0 0 38%;
+    min-width: 130px;
+    padding: 13px 12px;
+    border: 1px solid #d5ded7;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #174d32;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+}
+
+.telephone-groupe input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #d5ded7;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #263b30;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.telephone-groupe select:focus,
+.telephone-groupe input:focus {
+    border-color: #17613D;
+    box-shadow: 0 0 0 3px rgba(23, 97, 61, 0.12);
+}
+
+.telephone-groupe input::placeholder {
+    color: #9aa89e;
+}
+
+/* Affichage sur téléphone mobile */
+@media (max-width: 480px) {
+    .telephone-groupe {
+        gap: 7px;
+    }
+
+    .telephone-groupe select {
+        flex-basis: 42%;
+        min-width: 115px;
+        padding: 11px 7px;
+        font-size: 12px;
+    }
+
+    .telephone-groupe input {
+        padding: 11px 10px;
+        font-size: 14px;
+    }
+}
+
+
+/* Année d'obtention du diplôme */
+
+#annee-diplome {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d5ded7;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #263b30;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#annee-diplome:focus {
+    border-color: #17613D;
+    box-shadow: 0 0 0 3px rgba(23, 97, 61, 0.12);
+}
+
+#annee-diplome::placeholder {
+    color: #9aa89e;
+}
+
+#encadrant-nom {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d5ded7;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #263b30;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#encadrant-nom:focus {
+    border-color: #17613D;
+    box-shadow: 0 0 0 3px rgba(23, 97, 61, 0.12);
+}
+
+
+#encadrant-prenom {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d5ded7;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #263b30;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#encadrant-prenom:focus {
+    border-color: #17613D;
+    box-shadow: 0 0 0 3px rgba(23, 97, 61, 0.12);
+}
+
+
+/* ==========================================
+   PAGE DE VÉRIFICATION DU RÉCAPITULATIF
+========================================== */
+
+#zone-recapitulatif {
+    width: 100%;
+    padding: 35px 20px;
+    animation: apparitionRecap 0.5s ease;
+}
+
+#zone-recapitulatif .carte-inscription {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(20, 60, 38, 0.10);
+}
+
+#zone-recapitulatif h2 {
+    color: #174d32;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+#zone-recapitulatif .carte-inscription > p {
+    color: #68766d;
+    text-align: center;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+/* Contenu du récapitulatif */
+
+#contenu-recapitulatif {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#contenu-recapitulatif h3 {
+    grid-column: 1 / -1;
+    color: #17613d;
+    font-size: 19px;
+    padding: 13px 16px;
+    margin: 15px 0 0;
+    background: #edf5ef;
+    border-left: 4px solid #17613d;
+    border-radius: 8px;
+}
+
+#contenu-recapitulatif p {
+    color: #34483b;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 13px 15px;
+    background: #f8faf8;
+    border: 1px solid #e5ece6;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+#contenu-recapitulatif strong {
+    display: block;
+    color: #718078;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+#contenu-recapitulatif span {
+    color: #174d32;
+    font-weight: 600;
+}
+
+/* Boutons */
+
+.actions-recapitulatif {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.actions-recapitulatif button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#modifier-informations {
+    background: #edf2ee;
+    color: #17613d;
+    border: 1px solid #cbd9ce;
+}
+
+#modifier-informations:hover {
+    background: #dce9df;
+    transform: translateY(-2px);
+}
+
+#confirmer-envoi {
+    background: #17613d;
+    color: #ffffff;
+}
+
+#confirmer-envoi:hover {
+    background: #104629;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(23, 97, 61, 0.2);
+}
+
+/* Animation */
+
+@keyframes apparitionRecap {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Affichage sur téléphone */
+
+@media (max-width: 650px) {
+    #zone-recapitulatif {
+        padding: 20px 10px;
+    }
+
+    #zone-recapitulatif .carte-inscription {
+        padding: 22px 15px;
+    }
+
+    #zone-recapitulatif h2 {
+        font-size: 22px;
+    }
+
+    #contenu-recapitulatif {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #contenu-recapitulatif h3 {
+        font-size: 17px;
+    }
+
+    .actions-recapitulatif {
+        flex-direction: column;
+    }
+
+    .actions-recapitulatif button {
+        width: 100%;
+    }
+}
+
+
+/* ACTIONS DE L'ENTÊTE */
+
+.actions-entete-inscription {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* SÉLECTEUR DE LANGUE */
+
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px;
+    border: 1px solid rgba(184, 240, 162, 0.30);
+    border-radius: 50px;
+    background: rgba(11, 53, 37, 0.85);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+}
+
+.language-selector .language-btn {
+    min-width: 38px;
+    height: 30px;
+    padding: 0 9px;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    background: transparent;
+    color: #C5D8CB;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.language-selector .language-btn.active {
+    color: #0B3525;
+    background: linear-gradient(135deg, #E5FFD9, #A9E98E);
+    border-color: #FFFFFF;
+    box-shadow:
+        0 0 10px rgba(184, 240, 162, 0.45),
+        0 0 20px rgba(184, 240, 162, 0.20);
+}
+
+.language-selector .language-btn:hover {
+    color: #E5FFD9;
+    border-color: #B8F0A2;
+    background: rgba(184, 240, 162, 0.12);
+    transform: translateY(-2px);
+}
+
+.language-selector .language-btn.active:hover {
+    color: #0B3525;
+    background: linear-gradient(135deg, #F0FFE9, #B8F0A2);
+}
+
+.language-selector > span {
+    color: rgba(184, 240, 162, 0.55);
+    font-size: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .actions-entete-inscription {
+        gap: 8px;
+    }
+
+    .retour-accueil {
+        font-size: 12px;
+    }
+
+    .language-selector .language-btn {
+        min-width: 34px;
+        height: 28px;
+    }
+}
+
+
+/* =====================================
+   LOGO — PAGE INSCRIPTION
+===================================== */
+
+.logo-inscription {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 190px;
+    height: 75px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.logo-inscription-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* TABLETTE */
+
+@media (max-width: 900px) {
+    .logo-inscription {
+        width: 165px;
+        height: 65px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .logo-inscription {
+        width: 135px;
+        height: 55px;
+    }
+
+    .actions-entete-inscription {
+        gap: 8px;
+    }
+
+    .retour-accueil {
+        font-size: 11px;
+    }
+}
+
+/* PETITS MOBILES */
+
+@media (max-width: 380px) {
+    .logo-inscription {
+        width: 115px;
+        height: 48px;
+    }
+}
+
