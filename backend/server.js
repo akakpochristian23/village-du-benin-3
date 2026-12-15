@@ -2,6 +2,8 @@
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
+const User = require("./models/User");
 const path = require("path");
 require("dotenv").config();
 
@@ -112,6 +114,34 @@ const startServer = async () => {
 
         await mongoose.connect(process.env.MONGODB_URI);
         console.log("Connexion MongoDB réussie !");
+        
+        // Création automatique du compte administrateur si nécessaire
+if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+    const emailAdmin = process.env.ADMIN_EMAIL.toLowerCase().trim();
+
+    const adminExistant = await User.findOne({ email: emailAdmin });
+
+    if (!adminExistant) {
+        const motDePasseHash = await bcrypt.hash(
+            process.env.ADMIN_PASSWORD,
+            12
+        );
+
+        await User.create({
+            nom: "Administrateur Village du Bénin",
+            email: emailAdmin,
+            motDePasse: motDePasseHash,
+            role: "admin",
+            actif: true
+        });
+
+        console.log("Compte administrateur créé avec succès !");
+    } else {
+        console.log("Le compte administrateur existe déjà. Aucune modification effectuée.");
+    }
+} else {
+    console.log("ADMIN_EMAIL ou ADMIN_PASSWORD absent. Création ignorée.");
+}
 
         app.listen(PORT, () => {
             console.log(`Serveur démarré sur http://localhost:${PORT}`);
