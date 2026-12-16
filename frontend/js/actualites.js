@@ -470,7 +470,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const imageContainer = creerElement(
                 "div",
-                "news-image"
+                "news-card-image"
             );
 
             const imageUrl = urlImageValide(article.image);
@@ -503,14 +503,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
-            const categorieImage = creerElement(
-                "span",
-                "news-category",
-                article.categorie || "Actualité"
-            );
-
-            imageContainer.appendChild(categorieImage);
-
             carte.appendChild(imageContainer);
 
 
@@ -518,12 +510,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const contenu = creerElement(
                 "div",
-                "news-content"
+                "news-card-content"
             );
 
             const date = creerElement(
                 "span",
-                "news-date",
+                "news-card-date",
                 formaterDate(article.createdAt)
             );
 
