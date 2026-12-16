@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 4. VARIABLES
     // ==========================================
 
-    const API_URL = "http://localhost:5000/api/utilisateurs";
+    const API_URL = "/api/utilisateurs";
 
     let utilisateurs = [];
 
