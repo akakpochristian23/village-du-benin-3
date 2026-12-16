@@ -3,9 +3,9 @@
 // 1. CONFIGURATION DE L'API
 // ==========================================
 
-const API_URL = "http://localhost:5000/api/actualites";
+const API_URL = "/api/actualites";
 const API_ADMIN_URL = `${API_URL}/admin/toutes`;
-const API_ORIGIN = new URL(API_URL).origin;
+const API_ORIGIN = "";
 
 
 // ==========================================
