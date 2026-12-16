@@ -61,9 +61,9 @@ const titreModal = document.getElementById("titre-modal");
 // CONFIGURATION DES API
 // ==========================================
 
-const API_INSCRIPTIONS = "http://localhost:5000/api/inscriptions";
-const API_SEJOURS_GROUPES = "http://localhost:5000/api/sejours-groupes";
-const API_ETUDIANTS = "http://localhost:5000/api/etudiants";
+const API_INSCRIPTIONS = "/api/inscriptions";
+const API_SEJOURS_GROUPES = "/api/sejours-groupes";
+const API_ETUDIANTS = "/api/etudiants";
 
 const PROGRAMMES_LINGUISTIQUES = [
     "Cours de français",
