@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const annee = document.getElementById("current-year");
 
-    const API_URL = "http://localhost:5000";
+    const API_URL = "";
 
     // =========================================
     // 3. INFORMATIONS DE L'UTILISATEUR
