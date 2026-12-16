@@ -461,7 +461,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
 
             const url =
-                `http://localhost:5000/api/statistiques?annee=${encodeURIComponent(annee)}`;
+                `/api/statistiques?annee=${encodeURIComponent(annee)}`;
 
             const data = await requeteAPI(url);
 
@@ -864,7 +864,7 @@ async function exporterStatistiquesPDF() {
         try {
 
             const data = await requeteAPI(
-                "http://localhost:5000/api/inscriptions"
+                "/api/inscriptions"
             );
 
             let inscriptions = data.inscriptions || [];
@@ -974,7 +974,7 @@ async function exporterStatistiquesPDF() {
         try {
 
             const data = await requeteAPI(
-                "http://localhost:5000/api/statistiques?annee=toutes"
+                "/api/statistiques?annee=toutes"
             );
 
             remplirFiltreAnnees(data.anneesAcademiques || []);
