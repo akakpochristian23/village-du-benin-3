@@ -8,8 +8,8 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const API_URL = "http://localhost:5000/api/actualites";
-    const API_ORIGIN = new URL(API_URL).origin;
+    const API_URL = "/api/actualites";
+    const API_ORIGIN = window.location.origin;
 
     let actualites = [];
     let filtreActif = "all";
