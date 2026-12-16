@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const utilisateurJSON = localStorage.getItem("utilisateur");
 
     const PAGE_CONNEXION = "/frontend/html/connexion.html";
-    const API_URL = "http://localhost:5000/api/annees-academiques";
+    const API_URL = "/api/annees-academiques";
 
     // Vérification de la session
     if (!token || !utilisateurJSON) {
