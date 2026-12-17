@@ -772,7 +772,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        modal.classList.add("open");
+        modal.classList.add("active");
 
         modal.setAttribute("aria-hidden", "false");
 
@@ -791,11 +791,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function fermerArticle() {
 
-        if (!modal || !modal.classList.contains("open")) {
+        if (!modal || !modal.classList.contains("active")) {
             return;
         }
 
-        modal.classList.remove("open");
+        modal.classList.remove("active");
 
         modal.setAttribute("aria-hidden", "true");
 
