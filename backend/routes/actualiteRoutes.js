@@ -2,8 +2,8 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const multer = require("multer");
-const path = require("path");
-const fs = require("fs");
+
+const cloudinary = require("../config/cloudinary");
 
 const router = express.Router();
 
@@ -17,17 +17,8 @@ const {
 // 1. CONFIGURATION DU DOSSIER DES IMAGES
 // ==========================================
 
-const dossierImages = path.join(
-    __dirname,
-    "..",
-    "uploads",
-    "actualites"
-);
-
-fs.mkdirSync(dossierImages, { recursive: true });
-
 // ==========================================
-// 2. CONFIGURATION DE MULTER
+// 1. CONFIGURATION DE MULTER ET CLOUDINARY
 // ==========================================
 
 const typesAutorises = [
@@ -37,85 +28,47 @@ const typesAutorises = [
     "image/gif"
 ];
 
-const stockage = multer.diskStorage({
-
-    destination: (req, file, callback) => {
-        callback(null, dossierImages);
-    },
-
-    filename: (req, file, callback) => {
-        const extension = path.extname(file.originalname).toLowerCase();
-
-        const nomUnique =
-            `actualite-${Date.now()}-${Math.round(Math.random() * 1e9)}${extension}`;
-
-        callback(null, nomUnique);
-    }
-
-});
-
 const upload = multer({
-
-    storage: stockage,
-
+    storage: multer.memoryStorage(),
     limits: {
         fileSize: 5 * 1024 * 1024,
         files: 1
     },
-
     fileFilter: (req, file, callback) => {
-
         if (!typesAutorises.includes(file.mimetype)) {
             return callback(
                 new Error("Format non autorisé. Utilisez JPG, PNG, WEBP ou GIF.")
             );
         }
-
         callback(null, true);
     }
-
 });
 
-// ==========================================
-// 3. GESTION DES CHEMINS DES IMAGES
-// ==========================================
-
-function cheminImage(nomFichier) {
-    return `/uploads/actualites/${nomFichier}`;
-}
-
-function supprimerFichierImage(image) {
-
-    if (
-        !image ||
-        typeof image !== "string" ||
-        !image.startsWith("/uploads/actualites/")
-    ) {
-        return;
-    }
-
-    const nomFichier = path.basename(image);
-
-    if (nomFichier !== image.split("/").pop()) {
-        return;
-    }
-
-    const chemin = path.join(dossierImages, nomFichier);
-
-    fs.unlink(chemin, error => {
-
-        if (error && error.code !== "ENOENT") {
-            console.error(
-                "Erreur lors de la suppression de l'image :",
-                error.message
-            );
-        }
-
+function televerserImage(buffer) {
+    return new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+            {
+                folder: "village-du-benin/actualites",
+                resource_type: "image"
+            },
+            (error, result) => {
+                if (error) return reject(error);
+                resolve(result);
+            }
+        );
+        stream.end(buffer);
     });
-
 }
 
-// ==========================================
+async function supprimerImageCloudinary(publicId) {
+    if (!publicId) return;
+
+    try {
+        await cloudinary.uploader.destroy(publicId);
+    } catch (error) {
+        console.error("Erreur suppression image Cloudinary :", error.message);
+    }
+}
 // 4. VALIDATION DES DONNÉES
 // ==========================================
 
@@ -337,50 +290,39 @@ router.post(
     autoriserRoles("admin", "agent"),
     upload.single("image"),
     async (req, res) => {
+        let nouvelleImagePublicId = null;
 
         try {
-
             const donnees = normaliserDonnees(req.body);
-
             const erreurs = validerActualite(donnees);
 
             if (erreurs.length > 0) {
-
-                if (req.file) {
-                    supprimerFichierImage(
-                        cheminImage(req.file.filename)
-                    );
-                }
-
                 return res.status(400).json({
                     message: "Données invalides.",
                     erreurs
                 });
-
             }
 
-            const image = req.file
-                ? cheminImage(req.file.filename)
-                : null;
+            let image = null;
+
+            if (req.file) {
+                const resultatImage = await televerserImage(req.file.buffer);
+                image = resultatImage.secure_url;
+                nouvelleImagePublicId = resultatImage.public_id;
+            }
 
             const nouvelleActualite = await Actualite.create({
-
                 titre: donnees.titre.trim(),
-
                 contenu: donnees.contenu.trim(),
-
                 categorie: donnees.categorie
                     ? donnees.categorie.trim()
                     : "Actualité",
-
                 auteur: donnees.auteur
                     ? donnees.auteur.trim()
                     : "Administration du Village du Bénin",
-
                 image,
-
+                imagePublicId: nouvelleImagePublicId,
                 publie: donnees.publie ?? false
-
             });
 
             return res.status(201).json({
@@ -389,11 +331,8 @@ router.post(
             });
 
         } catch (error) {
-
-            if (req.file) {
-                supprimerFichierImage(
-                    cheminImage(req.file.filename)
-                );
+            if (nouvelleImagePublicId) {
+                await supprimerImageCloudinary(nouvelleImagePublicId);
             }
 
             console.error("Erreur création actualité :", error);
@@ -401,16 +340,13 @@ router.post(
             return res.status(500).json({
                 message: "Erreur lors de la création de l'actualité."
             });
-
         }
-
     }
 );
 
 // ==========================================
 // 10. MODIFIER UNE ACTUALITÉ
 // ==========================================
-
 router.put(
     "/:id",
     proteger,
@@ -418,58 +354,35 @@ router.put(
     upload.single("image"),
     async (req, res) => {
 
+        let nouvelleImagePublicId = null;
+
         try {
 
             if (!mongoose.isValidObjectId(req.params.id)) {
-
-                if (req.file) {
-                    supprimerFichierImage(
-                        cheminImage(req.file.filename)
-                    );
-                }
-
                 return res.status(400).json({
                     message: "Identifiant invalide."
                 });
-
             }
 
             const actualite = await Actualite.findById(req.params.id);
 
             if (!actualite) {
-
-                if (req.file) {
-                    supprimerFichierImage(
-                        cheminImage(req.file.filename)
-                    );
-                }
-
                 return res.status(404).json({
                     message: "Actualité introuvable."
                 });
-
             }
 
             const donnees = normaliserDonnees(req.body);
-
             const erreurs = validerActualite(donnees, true);
 
             if (erreurs.length > 0) {
-
-                if (req.file) {
-                    supprimerFichierImage(
-                        cheminImage(req.file.filename)
-                    );
-                }
-
                 return res.status(400).json({
                     message: "Données invalides.",
                     erreurs
                 });
-
             }
 
-            const ancienneImage = actualite.image;
+            const ancienneImagePublicId = actualite.imagePublicId;
 
             const champs = [
                 "titre",
@@ -480,32 +393,33 @@ router.put(
             ];
 
             champs.forEach(champ => {
-
                 if (donnees[champ] !== undefined) {
-
                     actualite[champ] =
                         typeof donnees[champ] === "string"
                             ? donnees[champ].trim()
                             : donnees[champ];
-
                 }
-
             });
 
-            // Remplacer l'image uniquement si un nouveau fichier est envoyé
+            // Envoyer la nouvelle image vers Cloudinary
             if (req.file) {
-                actualite.image = cheminImage(req.file.filename);
+                const resultatImage = await televerserImage(req.file.buffer);
+
+                actualite.image = resultatImage.secure_url;
+                actualite.imagePublicId = resultatImage.public_id;
+
+                nouvelleImagePublicId = resultatImage.public_id;
             }
 
             await actualite.save();
 
-            // Supprimer l'ancienne image après l'enregistrement réussi
+            // Supprimer l'ancienne image après la sauvegarde réussie
             if (
-                req.file &&
-                ancienneImage &&
-                ancienneImage !== actualite.image
+                nouvelleImagePublicId &&
+                ancienneImagePublicId &&
+                ancienneImagePublicId !== nouvelleImagePublicId
             ) {
-                supprimerFichierImage(ancienneImage);
+                await supprimerImageCloudinary(ancienneImagePublicId);
             }
 
             return res.status(200).json({
@@ -515,10 +429,9 @@ router.put(
 
         } catch (error) {
 
-            if (req.file) {
-                supprimerFichierImage(
-                    cheminImage(req.file.filename)
-                );
+            // Nettoyer la nouvelle image si la modification échoue
+            if (nouvelleImagePublicId) {
+                await supprimerImageCloudinary(nouvelleImagePublicId);
             }
 
             console.error("Erreur modification actualité :", error);
@@ -531,11 +444,6 @@ router.put(
 
     }
 );
-
-// ==========================================
-// 11. PUBLIER OU DÉPUBLIER UNE ACTUALITÉ
-// ==========================================
-
 router.patch(
     "/:id/publication",
     proteger,
@@ -621,7 +529,7 @@ router.delete(
 
             await Actualite.findByIdAndDelete(req.params.id);
 
-            supprimerFichierImage(actualite.image);
+            await supprimerImageCloudinary(actualite.imagePublicId);
 
             return res.status(200).json({
                 message: "Actualité supprimée avec succès."
