@@ -887,9 +887,9 @@ document.addEventListener("DOMContentLoaded", () => {
         let url = "";
 
         if (typeEnCours === "professionnelle") {
-            url = "http://localhost:5000/api/inscriptions";
+            url = "/api/inscriptions";
         } else {
-            url = "http://localhost:5000/api/sejours-groupes";
+            url = "/api/sejours-groupes";
         }
 
         try {

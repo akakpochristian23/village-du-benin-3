@@ -236,7 +236,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // Envoi des données au serveur Node.js
                 const response = await fetch(
-                    "http://localhost:5000/api/contact",
+                    "/api/contact",
                     {
                         method: "POST",
                         headers: {

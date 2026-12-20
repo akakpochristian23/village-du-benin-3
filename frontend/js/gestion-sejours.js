@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 1. CONFIGURATION
     // =========================================
 
-    const API_URL = "http://localhost:5000/api/sejours-groupes";
+    const API_URL = "/api/sejours-groupes";
     const token = localStorage.getItem("token");
 
     let utilisateur = null;
