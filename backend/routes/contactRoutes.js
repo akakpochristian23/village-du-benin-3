@@ -5,35 +5,35 @@ const nodemailer = require("nodemailer");
 const router = express.Router();
 
 // =====================================
-// CONFIGURATION DE GMAIL
+// CONFIGURATION DE BREVO SMTP
 // =====================================
 
 const transporter = nodemailer.createTransport({
-    service: "gmail",
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT || 587),
+    secure: false,
     auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
     }
 });
 
 // =====================================
-// ROUTE DE RÉCEPTION DES MESSAGES
+// ROUTE DE RECEPTION DES MESSAGES
 // =====================================
 
 router.post("/", async (req, res) => {
-
     try {
-
         const { nom, email, sujet, message } = req.body;
 
-        // Vérification des champs obligatoires
+        // Verification des champs obligatoires
         if (!nom || !email || !sujet || !message) {
             return res.status(400).json({
                 message: "Veuillez remplir tous les champs."
             });
         }
 
-        // Nettoyage des données
+        // Nettoyage des donnees
         const donnees = {
             nom: String(nom).trim(),
             email: String(email).trim(),
@@ -41,7 +41,7 @@ router.post("/", async (req, res) => {
             message: String(message).trim()
         };
 
-        // Vérification des longueurs
+        // Verification des longueurs
         if (
             donnees.nom.length > 100 ||
             donnees.email.length > 254 ||
@@ -53,7 +53,7 @@ router.post("/", async (req, res) => {
             });
         }
 
-        // Vérification de l'adresse e-mail
+        // Verification de l'adresse email
         const emailValide = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!emailValide.test(donnees.email)) {
@@ -62,32 +62,28 @@ router.post("/", async (req, res) => {
             });
         }
 
-        // Vérification de la configuration
+        // Verification de la configuration
         if (
-            !process.env.EMAIL_USER ||
-            !process.env.EMAIL_PASS ||
+            !process.env.SMTP_HOST ||
+            !process.env.SMTP_USER ||
+            !process.env.SMTP_PASS ||
             !process.env.CONTACT_EMAIL
         ) {
-            console.error("Configuration e-mail incomplète.");
+            console.error("Configuration Brevo incomplete.");
 
             return res.status(500).json({
-                message: "Le service de messagerie n'est pas configuré."
+                message: "Le service de messagerie n'est pas configure."
             });
         }
 
-        // Envoi du message
+        // Envoi du message avec Brevo
         await transporter.sendMail({
-
-            from: `"Village du Bénin" <${process.env.EMAIL_USER}>`,
-
+            from: `"Village du Benin" <${process.env.CONTACT_EMAIL}>`,
             to: process.env.CONTACT_EMAIL,
-
             replyTo: donnees.email,
-
             subject: `Message du site : ${donnees.sujet}`,
-
             text: `
-Nouveau message depuis le site du Village du Bénin
+Nouveau message depuis le site du Village du Benin
 
 Nom : ${donnees.nom}
 Adresse e-mail : ${donnees.email}
@@ -99,19 +95,16 @@ ${donnees.message}
         });
 
         return res.status(200).json({
-            message: "Votre message a été envoyé avec succès."
+            message: "Votre message a ete envoye avec succes."
         });
 
     } catch (error) {
-
-        console.error("Erreur d'envoi du message :", error.message);
+        console.error("Erreur d'envoi Brevo :", error.message);
 
         return res.status(500).json({
             message: "Impossible d'envoyer votre message pour le moment."
         });
-
     }
-
 });
 
 module.exports = router;
